@@ -108,10 +108,40 @@
           });
         }
 
+        /**
+         * Phone hamburger: open/close the existing top nav tree
+         * @private
+         */
+        function mobileNav() {
+            var $top = $('#tmp-top');
+            var $toggle = $top.find('.tmp-nav-toggle');
+            if (!$toggle.length) return;
+
+            function setOpen(open) {
+                $top.toggleClass('nav-open', open);
+                $toggle.attr('aria-expanded', open ? 'true' : 'false');
+                $('body').toggleClass('tmp-nav-lock', open);
+            }
+
+            $toggle.on('click', function (e) {
+                e.preventDefault();
+                setOpen(!$top.hasClass('nav-open'));
+            });
+
+            $top.on('click', '.tmp-nav a', function () {
+                setOpen(false);
+            });
+
+            $(window).on('resize', function () {
+                if ($(window).width() >= 768) setOpen(false);
+            });
+        }
+
         return {
             init: function() {
                 globalNav();
                 topNavDropdowns();
+                mobileNav();
                 setEventHandlers();
                 setElementVAlign();
             },

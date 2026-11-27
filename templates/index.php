@@ -74,7 +74,12 @@
           <div class="tmp-logo">
             <a href="/"><?= $logo; ?></a>
           </div>
-          <div class="tmp-nav">
+          <button type="button" class="navbar-toggle tmp-nav-toggle" aria-label="Menu" aria-controls="tmp-top-nav" aria-expanded="false">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <div class="tmp-nav" id="tmp-top-nav">
             <?= $menu; ?>
           </div>
         </div>
