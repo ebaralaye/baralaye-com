@@ -756,3 +756,151 @@ ul.social-btns {
 .tmp-google-translate {
   margin-top: 10px;
 }
+
+
+/** Phone hamburger nav (hidden from 768px up) ----*/
+
+@media (max-width: @screen-xs-max) {
+  body.tmp-nav-lock {
+    overflow: hidden;
+  }
+
+  .tmp-wrap {
+    overflow: visible;
+
+    .tmp-top {
+      position: sticky;
+      top: 0;
+      margin: 0 0 20px;
+      background: @color-alpha-heavy;
+      z-index: 999;
+
+      &.double-nav {
+        margin-bottom: 20px;
+      }
+
+      .tmp-logo {
+        text-align: left;
+        padding-right: 52px;
+
+        > a {
+          height: 44px;
+          line-height: 44px;
+          font-size: 18px;
+          letter-spacing: 2px;
+          max-width: 100%;
+        }
+      }
+
+      .tmp-nav-toggle {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 4px;
+        z-index: 1001;
+        float: none;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        padding: 10px 10px;
+        border-color: @color-medium;
+
+        .icon-bar {
+          background-color: @color-dark;
+        }
+
+        &:hover,
+        &:focus {
+          background-color: @color-light;
+        }
+      }
+
+      > .tmp-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - 44px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #fff;
+        border-bottom: @border-a-width solid @color-medium;
+        text-align: left;
+        z-index: 1000;
+      }
+
+      &.nav-open > .tmp-nav {
+        display: block;
+      }
+
+      > .tmp-nav > ul.nav {
+        height: auto;
+        margin: 0;
+        bottom: auto;
+
+        li.archive {
+          display: list-item !important;
+        }
+
+        li,
+        > li,
+        > li > ul li {
+          display: block;
+          float: none;
+          position: static;
+          width: 100%;
+        }
+
+        li.selected > ul,
+        ul,
+        > li ul,
+        > li > ul,
+        > li > ul > li > ul {
+          display: block !important;
+          position: static !important;
+          float: none;
+          height: auto;
+          width: 100%;
+          top: auto;
+          right: auto;
+          border: 0;
+          background: none;
+        }
+
+        > li a,
+        > li > a,
+        > li > ul li a {
+          float: none;
+          display: block;
+          width: 100%;
+          height: auto;
+          min-height: 44px;
+          line-height: 24px;
+          padding: 10px 16px;
+          text-align: left;
+          white-space: normal;
+          background-color: #fff;
+          border-bottom: @border-a-width solid @color-light;
+          box-sizing: border-box;
+        }
+
+        > li > a {
+          font-size: 15px;
+          font-weight: 400;
+        }
+
+        > li > ul > li > a {
+          padding-left: 32px;
+          font-size: 13px;
+        }
+
+        > li > ul > li > ul > li > a {
+          padding-left: 48px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

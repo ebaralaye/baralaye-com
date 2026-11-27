@@ -150,6 +150,95 @@ local dump directly into live without checking for newer or environment-specific
 content. Database backups made during administration are kept in a private server
 backup directory; confirm the specific backup path before each update.
 
+### QA and deployment checklists
+
+These checklists add to the release flow and database procedure above.
+
+**1. Pre-deploy (on `dev`)**
+
+- [ ] `git status` is clean apart from the intended changes.
+- [ ] `php -l` passes on every changed PHP file.
+- [ ] Files that use CRLF line endings keep them (check with `cat -e`).
+- [ ] Nothing private is staged: no `settings.php`, database dumps, backup
+      folders, or `*.bak` files.
+
+**2. Back up first, in every environment**
+
+- [ ] Database: `mysqldump --single-transaction --skip-lock-tables` into a
+      dated private folder on the server, such as
+      `<private-backup-dir>/<env>-<timestamp>/`, plus a copy in
+      `~/Downloads/baralaye-db-backups/` on the Mac.
+- [ ] Code: create a Git tag before each merge or push, for example
+      `backup/dev-pre-push-<timestamp>` or `backup/master-pre-push-<timestamp>`.
+
+**3. Database change log**
+
+- [ ] Write each change set as a dated `apply_<env>.sql` and keep it with the
+      backup.
+- [ ] Guard every `UPDATE` with its old values (`WHERE id=... AND col='old'`),
+      so it changes nothing if the row is not as expected.
+- [ ] Do a dry run first that ends in `ROLLBACK` and reports `ROW_COUNT()` per
+      statement. Apply for real only when every count matches what you expect
+      (usually 1 per statement).
+- [ ] Afterwards, compare `CHECKSUM TABLE` (or per-row hashes) for the touched
+      tables across environments.
+
+**4. Promotion order**
+
+Local → `dev` (code and database) → QA on `https://dev.baralaye.com` →
+Ebi's sign-off → merge to `master` and update the live database. Never skip
+`dev`. Reuse `apply_dev.sql` for live only after a live dry run shows the
+same old values.
+
+**5. QA checklist**
+
+- [ ] Key pages return 200 with no PHP errors: home, `/work`, `/design` and its
+      submenus, `/sculpture`, `/ceramics`, `/ceramics/vessels`, `/cv`,
+      `/social`, `/contact`, `/news`.
+- [ ] Several detail pages load (for example `/art/220`) and show the right medium
+      and sale status.
+- [ ] Retired pages return 404: `/progress`, `/vessels/ceramics`, `/paintings`.
+- [ ] `/sitemap.xml` loads, uses `https`, and lists no retired pages.
+- [ ] `http://` and `www` requests reach `https://baralaye.com` in one 301
+      hop, and trailing slashes 301 to the version without one.
+- [ ] Typekit loads over `https`, Flickr images on `/social` load, and the
+      Mailchimp form posts to `https`.
+- [ ] The GA4 tag appears on live only.
+- [ ] Menus and submenus work at phone width.
+- [ ] A weekly QA run checks the live site every Friday; fix its findings
+      on `dev` first.
+
+**6. Rollback**
+
+- Database: restore the pre-change dump for that environment (`mysql <db> <
+  dump.sql`), after taking a fresh backup of the current state.
+- Code: reset `master` (or `dev`) to the backup tag and push, or revert the
+  merge commit and push. Either way, the Action redeploys. Files that the
+  release added stay on the server, because deployment does not delete files.
+- Apache redirects: restore the saved copy of the virtual-host or
+  `.htaccess` configuration, run a config test, then reload Apache.
+
+**7. Known quirks**
+
+- The server clock runs about 70 minutes slow, so its file and dump times
+  look earlier than the Mac's. Name backups with the Mac's time.
+- The database user cannot `LOCK TABLES`; always use
+  `--single-transaction --skip-lock-tables`.
+- `portfolio.tags` and `portfolio_catalogs.tags` must be comma-separated with
+  no spaces (`design,lighting`). The code does not trim them.
+- `news.updated_date` differs between environments because of time zones.
+  Ignore it when comparing, and keep it unchanged in updates
+  (`updated_date=updated_date`).
+- Analytics is turned off on dev and local by `settings.php`, so the GA4 tag
+  only shows on live.
+
+**8. Deploy log**
+
+| Date | Commit | Environment | Database SQL |
+| --- | --- | --- | --- |
+| 2026-11-27 | `8a32644` | dev | `apply_dev.sql` (42 statements) |
+| 2026-11-27 | `22eac85` (merge) | live | `apply_prod.sql` (42 statements) |
+
 ### Access and private configuration
 
 Server administration uses SSH key authentication. Obtain the server address,
