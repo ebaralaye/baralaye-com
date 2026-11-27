@@ -42,9 +42,10 @@ function route($path) {
   else if(substr($path, 0,7) == '/resume') {
     return "resume";
   }
-  else if(substr($path, 0,12) == '/progress') {
-    return "progress";
-  }
+  // /progress deactivated 2026-11-27 (images missing; not in use)
+  // else if(substr($path, 0,12) == '/progress') {
+  //   return "progress";
+  // }
   else if(in_array($path_rootDir, $catalogs)) {
     return "catalog";
   }

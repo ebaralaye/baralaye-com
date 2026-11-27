@@ -36,6 +36,8 @@ head.appendChild(style);
 setTimeout('mce_preload_check();', 250);
 
 var mce_preload_checks = 0;
+var mce_validator_script_injected = false;
+var mce_form_initialized = false;
 function mce_preload_check(){
     if (mce_preload_checks>40) return;
     mce_preload_checks++;
@@ -45,10 +47,19 @@ function mce_preload_check(){
         setTimeout('mce_preload_check();', 250);
         return;
     }
-    var script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.src = 'http://downloads.mailchimp.com/js/jquery.form-n-validate.js';
-    head.appendChild(script);
+    if (!mce_validator_script_injected) {
+        mce_validator_script_injected = true;
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://downloads.mailchimp.com/js/jquery.form-n-validate.js';
+        script.onload = function(){ mce_preload_check(); };
+        if (script.readyState && script.onload!==null){
+            script.onreadystatechange = function () {
+                if (this.readyState == 'complete' || this.readyState == 'loaded') mce_preload_check();
+            };
+        }
+        head.appendChild(script);
+    }
     try {
         var validatorLoaded=jQuery("#fake-form").validate({});
     } catch(err) {
@@ -58,11 +69,13 @@ function mce_preload_check(){
     mce_init_form();
 }
 function mce_init_form(){
+    if (mce_form_initialized) return;
+    mce_form_initialized = true;
     jQuery(document).ready( function($) {
       var options = { errorClass: 'mce_inline_error', errorElement: 'div', onkeyup: function(){}, onfocusout:function(){}, onblur:function(){}  };
       var mce_validator = $("#mc-embedded-subscribe-form").validate(options);
       $("#mc-embedded-subscribe-form").unbind('submit');//remove the validator so we can get into beforeSubmit on the ajaxform, which then calls the validator
-      options = { url: 'http://baralaye.us3.list-manage.com/subscribe/post-json?u=0497c3e7f0db060ff7eae50ba&id=7522fe55b6&c=?', type: 'GET', dataType: 'json', contentType: "application/json; charset=utf-8",
+      options = { url: 'https://baralaye.us3.list-manage.com/subscribe/post-json?u=0497c3e7f0db060ff7eae50ba&id=7522fe55b6&c=?', type: 'GET', dataType: 'json', contentType: "application/json; charset=utf-8",
                     beforeSubmit: function(){
                         $('#mce_tmp_error_msg').remove();
                         $('.datefield','#mc_embed_signup').each(

@@ -1,7 +1,7 @@
 <section id="mailing-list" class="mailing-list text-center clearfix">
   <div class="inner">
     <div id="mc_embed_signup">
-      <form class="form-container form-row" action="http://baralaye.us3.list-manage.com/subscribe/post?u=0497c3e7f0db060ff7eae50ba&amp;id=7522fe55b6" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
+      <form class="form-container form-row" action="https://baralaye.us3.list-manage.com/subscribe/post?u=0497c3e7f0db060ff7eae50ba&amp;id=7522fe55b6" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
         <div class="row">
           <div class="form-group mc-field-group col-xs-8 col-sm-8">
             <label for="mce-EMAIL">Email Address  <span class="asterisk">*</span></label>

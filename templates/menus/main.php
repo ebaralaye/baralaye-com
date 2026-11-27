@@ -10,7 +10,13 @@
           <li><a href="/archive/sculpture">Sculpture</a></li>
         </ul>-->
       </li>
-      <li><a href="/design">Design</a></li>
+      <li><a href="/design">Design</a>
+        <ul>
+          <li><a href="/design/seating">Seating</a></li>
+          <li><a href="/design/lighting">Lighting</a></li>
+          <li><a href="/design/table">Tables</a></li>
+        </ul>
+      </li>
       <li><a href="/pottery">Pottery</a></li>
       <!-- <li><a href="/textiles">Textiles</a></li> -->
       <li><a href="/sculpture">Sculpture</a>

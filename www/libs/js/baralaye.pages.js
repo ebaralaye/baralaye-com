@@ -18,16 +18,6 @@
         }
 
         /**
-         * Shows contact form confirmation modal
-         * @private
-         */
-        function showSocialSuccessModal(){
-            if ($('#contact-form').data('success') === true){
-                $('#contact-form-success-modal').modal();
-            }
-        }
-
-        /**
          * Sets dynamic height for homepage image gallery
          * @private
          */
@@ -65,7 +55,6 @@
                 setBxSlider();
                 setHomeSliderHeight();
                 showResumeReferences();
-                showSocialSuccessModal();
                 setEventHandlers();
             }
         };

@@ -4,7 +4,7 @@ RewriteCond %{HTTP_HOST} ^(www\.)?baralaye\.com$ [NC]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.baralaye\.com$ [NC]
 RewriteRule ^ https://baralaye.com%{REQUEST_URI} [R=301,L]
-RedirectMatch ^/(.*)/$ /$1
+RedirectMatch 301 ^/(.*)/$ /$1
 RewriteCond %{REQUEST_FILENAME} -s [OR]
 RewriteCond %{REQUEST_FILENAME} -l [OR]
 RewriteCond %{REQUEST_FILENAME} -d

@@ -69,7 +69,6 @@
         function flickrPhotoSet() {
 
             $('.item-list.photoset').each(function(){
-                jQuery('<img />').attr('class', 'loader').attr('src', '/images/plugins/ajax-loader.gif').appendTo('.item-list.photoset');
                 //assign your api key equal to a variable
                 var photoSetCont = $(this);
                 var apiKey = '2dc0ff4d2daaa11adcdef83d127b8558';
@@ -80,14 +79,14 @@
                     $.each(data.photoset.photo, function(i,item){
 
                        //build the url of the photo in order to link to it
-                       var photoURL_m = 'http://farm' + item.farm + '.static.flickr.com/' + item.server + '/' + item.id + '_' + item.secret + '_m.jpg';
-                       var photoURL_b = 'http://farm' + item.farm + '.static.flickr.com/' + item.server + '/' + item.id + '_' + item.secret + '_z.jpg';
+                       var photoURL_m = 'https://live.staticflickr.com/' + item.server + '/' + item.id + '_' + item.secret + '_m.jpg';
+                       var photoURL_b = 'https://live.staticflickr.com/' + item.server + '/' + item.id + '_' + item.secret + '_z.jpg';
                        //turn the photo id into a variable
                        var photoID = item.id;
                        var photoDesc;
 
                        //create an imgCont string variable which will hold all the link location, title, author link, and author name into a text string
-                       var imgCont = "<li class='item'><a class='ltbx' id='"+item.id+"' href="+ photoURL_b +"' rel='gallery-1' style=\'background-image:url("+ photoURL_b +")\' /></a>";
+                       var imgCont = "<li class='item'><a class='ltbx' id='"+item.id+"' href='"+ photoURL_b +"' rel='gallery-1' style='background-image:url("+ photoURL_b +")'></a></li>";
 
                        //append the 'imgCont' variable to the document
                        $(imgCont).appendTo( photoSetCont );
@@ -108,7 +107,6 @@
                        });
                    });
                });
-               jQuery('.loader').remove();
            });
         }
 

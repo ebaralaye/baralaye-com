@@ -50,22 +50,6 @@
       <div class="form-footer">
         <input type="submit" value="Submit" name="submit" class="btn submit">
       </div>
-    </form>--!>
-    <div id="contact-form-success-modal" class="modal" role="dialog" aria-hidden="true">
-      <div class="modal-dialog modal-xs">
-        <div class="modal-content">
-          <div class="modal-header">
-            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
-            <h2>Message Submitted.</h2>
-          </div>
-          <div class="modal-body">
-            <p>Thank you. I will follow up with you shortly.</p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    </form>-->
   </section>
 </div>
