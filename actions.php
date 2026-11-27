@@ -182,6 +182,8 @@ function action_catalog($path){
  */
 function action_cv() {
   global $dbh;
+  global $response;
+  $response['title'] .= ' - CV';
   $sql = 'SELECT * FROM cv WHERE status >= 1 ORDER BY period_year DESC, period_from DESC, id ASC';
   $cv_items = $dbh->query($sql)->fetchAll(PDO::FETCH_ASSOC);
   $tags = array(
@@ -348,6 +350,8 @@ function action_news($path){
  * Contact Social
  */
 function action_social(){
+  global $response;
+  $response['title'] .= ' - Social';
   return render('social');
 }
 

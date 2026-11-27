@@ -535,3 +535,133 @@ Useful editorial follow-ups: original project descriptions, concise category
 introductions, current exhibition/news entries, and links between works and their
 exhibition pages. Keep collaborator and institution links accurate. Do not invent
 project histories, reviews, or keyword-heavy text merely for search engines.
+
+## Routing
+
+Public page requests are rewritten by `www/.htaccess` to `www/index.php`.
+That script reads the request path (without the query string), calls
+`route()` in `core.php` to choose an action, then runs the matching
+function in `actions.php` (`action_home`, `action_catalog`, `action_cv`,
+and so on).
+
+### Catalog routes
+
+`route()` treats a request as a catalog page when the first path segment
+is in this hardcoded list:
+
+`exhibitions`, `portfolio`, `work`, `textiles`, `art`, `archive`,
+`available`, `design`, `ceramics`, `pottery`, `sculpture`, `vessels`,
+`drawings`
+
+Those requests go to `action_catalog()` in `actions.php`. That function
+has two views:
+
+- **Detail view.** The last path segment is looked up as a work `name`,
+  or as an `id` if no name matches, in the `portfolio` table (or
+  `exhibitions` when the path starts with `/exhibitions`). The preceding
+  segments must all be present in the work's tags. Four base tags are
+  always added during this check: `art`, `portfolio`, `work`, and
+  `exhibitions`. So a work can be opened at its canonical path, at
+  `/art/{id}` or `/art/{name}`, and at other catalog prefixes whose
+  segments appear in its tags. Canonical links use the work's stored
+  `url` plus `name` (or `id` when `name` is empty).
+
+- **List view.** If no work matches, the full path is looked up exactly
+  in `portfolio_catalogs.url`. A matching catalog row is required. The
+  row's `tags` value is a comma-separated list (for example
+  `sculpture,ceramics` for `/sculpture/ceramics`). Works are included
+  when every catalog tag is present in the work's tags. The same four
+  base tags are added to each work, plus a conditional tag of `archive`,
+  `available`, or `exhibitions` on those special lists. Both sides are
+  split with `explode(',', ...)`, and the values are not trimmed. A
+  leading or trailing space in a stored tag will prevent a match, so do
+  not put spaces after commas.
+
+If the path is not in `portfolio_catalogs`, or the query returns no
+works, the page is a 404. An empty category therefore does not render
+an empty list.
+
+### Which works appear on a list
+
+The default list query (including `/work`, `/art`, `/design`, and other
+ordinary catalogs) is:
+
+```sql
+SELECT * FROM portfolio
+WHERE status IS NOT NULL AND archive IS NULL
+ORDER BY date DESC
+```
+
+`/work` and `/art` then include every row from that query, because `work`
+and `art` are added as base tags. Other catalogs further filter by the
+catalog row's tags, so `/design` shows published, non-archived works
+tagged `design`. Design subcategories are `/design/seating` (tags
+`design,seating`), `/design/lighting` (tags `design,lighting`), and
+`/design/table` (tags `design,table`). The tables list URL stays
+singular to match the works' stored `url`; the catalog title and nav
+label are plural (`Design / Tables`, "Tables"). Older pottery pieces
+that also carry the `design` tag remain on `/design` and are
+additionally tagged `decor`.
+
+Special lists replace the default query:
+
+- `/available`: `status = 1`, ordered by `date DESC`. The `available`
+  tag is added during matching.
+- `/archive`: `status IS NOT NULL AND archive IS NOT NULL`, ordered by
+  `date DESC`. The `archive` tag is added during matching.
+- `/exhibitions`: rows from the `exhibitions` table with `status = 1`,
+  ordered by `period_from DESC`.
+
+`status` and `archive` are existing integer columns. A work is omitted
+from ordinary catalogs when `status` is null. It is treated as archived
+when `archive` is not null. `/available` shows only `status = 1`.
+
+### Navigation
+
+The main menu is hardcoded in `templates/menus/main.php`. Adding a
+`portfolio_catalogs` row does not add a nav link. Edit the menu template
+if the new page should appear in the Work dropdown or as a submenu.
+Design has a submenu for Seating (`/design/seating`), Lighting
+(`/design/lighting`), and Tables (`/design/table`), following the same
+pattern as Sculpture.
+
+### How to add a new category page
+
+Use the existing routing structure. This is a data change, not a code
+change, as long as the first path segment is already in the `route()`
+list above.
+
+1. Tag the works in the `portfolio.tags` column, comma-separated, with
+   no spaces around the commas (for example `design,lighting`). Set each
+   work's `url` to the canonical category path used in links (for
+   example `/design/lighting`).
+2. Confirm the first path segment is already in the `route()` list. If
+   it is not, the routing code would need to be expanded; do not do that
+   without reviewing the change.
+3. Insert a `portfolio_catalogs` row. `url` is the primary key and must
+   match the list path exactly. `tags` should be the category tags the
+   listed works must have. `type` is `portfolio` for work lists.
+   `description` and `image` are optional and may be null.
+
+```sql
+INSERT INTO portfolio_catalogs (title, description, image, url, tags, type)
+VALUES (
+  'Design / Lighting',
+  NULL,
+  NULL,
+  '/design/lighting',
+  'design,lighting',
+  'portfolio'
+);
+```
+
+4. Optionally add a link in `templates/menus/main.php`, following the
+   submenu pattern already used for Sculpture and Design.
+5. Check the local page. If no published, non-archived works match the
+   tags, the URL returns 404 until such works exist.
+6. Apply the same SQL on each database that should have the page
+   (local, development, and live), with a backup first. Category pages
+   are not created by deploying code alone.
+
+Do not add new columns for this. Nested paths such as `/design/seating`
+work because their first segment, `design`, is already in the list.

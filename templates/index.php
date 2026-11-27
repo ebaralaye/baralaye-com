@@ -27,7 +27,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
-    <link rel="shortcut icon" href="favicon.ico"/>
+    <link rel="shortcut icon" href="/favicon.ico"/>
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="/images/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
@@ -59,7 +59,7 @@
     <script type="text/javascript" src="/libs/js/baralaye.site.js"></script>
 
     <!-- JS: Plugins Typekit -->
-    <script type="text/javascript" src="http://use.typekit.com/pro5kts.js"></script>
+    <script type="text/javascript" src="https://use.typekit.com/pro5kts.js"></script>
     <script type="text/javascript">try{Typekit.load();}catch(e){}</script>
 
     <!-- JS: Pinterest (for pin button) -->
