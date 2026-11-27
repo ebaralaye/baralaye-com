@@ -9,7 +9,7 @@ separate website folders, application settings, and MySQL databases.
 
 | Environment | Website | Deployment branch | Application folder | Document root | Database |
 | --- | --- | --- | --- | --- | --- |
-| Development | `http://dev.baralaye.com` | `dev` | `/var/www/dev.baralaye.com` | `/var/www/dev.baralaye.com/www` | `dev_baralaye_com` |
+| Development | `https://dev.baralaye.com` | `dev` | `/var/www/dev.baralaye.com` | `/var/www/dev.baralaye.com/www` | `dev_baralaye_com` |
 | Live | `https://baralaye.com` | `master` | `/var/www/baralaye.com` | `/var/www/baralaye.com/www` | `baralaye_com` |
 
 The server was last checked on October 12, 2026: PHP 5.3.10 and MySQL 5.5.37.
@@ -18,6 +18,63 @@ establish server compatibility. Keep deployed PHP syntax compatible with the
 remote runtime until it is upgraded, and verify SQL changes against the server's
 MySQL version. The local Node build scripts run on the development computer;
 the remote PHP runtime does not execute them.
+
+### Deploying from two Macs
+
+Deployments are made from two Macs. Each has its own checkout at
+`/Applications/MAMP/htdocs/baralaye-com` and its own local MAMP setup
+(`http://local.baralaye.com`, MySQL 8.0 on port `8889`); see
+[Local environment](#local-environment).
+
+| Mac | macOS user | Local databases |
+| --- | --- | --- |
+| MacBook Pro | `ebaralaye` | `baralaye_com_local` |
+| Second Mac | `baralaye` | `baralaye_com_local`, `dev_baralaye_com_local` |
+
+Git keeps the code in sync, but local databases, `settings.php`, images that
+have not been committed, and SSH keys do not sync. To keep both checkouts aligned:
+
+1. Run `git fetch` and `git pull` on the branch you are about to work on
+   before making changes, and check `git status` for leftover uncommitted work.
+2. Commit and push from one Mac at a time. Pull on the other Mac before it
+   makes further changes.
+3. Apply local database changes to both Macs separately, with a backup first.
+   Neither Mac's local database updates the other's.
+4. Work and push on `dev`. Merge into `master` only when promoting to live.
+
+### Git and GitHub credentials
+
+Set these up the same way on **both** Macs. The remote uses HTTPS
+(`https://github.com/ebaralaye/baralaye-com.git`), and pushes authenticate as
+GitHub user `ebaralaye` with a personal access token, not the account password.
+
+```sh
+git config --global user.name "Ebi Baralaye"
+git config --global user.email "tech@baralaye.com"
+git config --global credential.helper osxkeychain
+git remote -v   # should show the https:// URL
+```
+
+1. Create a token on GitHub (**Settings → Developer settings → Personal access
+   tokens**). Use either a classic token with the `repo` scope, or a
+   fine-grained token for `ebaralaye/baralaye-com` with **Contents: Read and
+   write** access. Give it an expiry date and note when it expires.
+2. On the first `git push`, enter `ebaralaye` as the username and paste the
+   token when Git asks for a password. The macOS Keychain stores it under
+   `github.com`, so later pushes do not prompt.
+3. To replace an expired or wrong token, remove the stored entry and push again:
+
+   ```sh
+   printf "protocol=https\nhost=github.com\n\n" | git credential-osxkeychain erase
+   ```
+
+   Alternatively, delete the `github.com` internet password in Keychain Access.
+4. Alternatively, run `gh auth login` with the GitHub CLI and then
+   `gh auth setup-git`. This stores the login in the Keychain as well.
+
+Type tokens into Terminal or Keychain Access yourself. Never paste them into
+committed files, chat, or this README. `settings.php` is Git-ignored and must
+stay that way.
 
 ### Website deployment
 
@@ -41,6 +98,20 @@ These paths are excluded from file deployment:
 Build Less locally before committing style changes. Deployment transfers the
 committed CSS; it does not run `npm ci` or compile Less on the server.
 
+The transfer uses `rsync` without `--delete`. Files that are removed or renamed
+in Git stay on the server until someone removes them there by hand.
+
+Release flow:
+
+1. Commit on `dev` locally. Commit only intended files, never `settings.php`,
+   database exports, or backup folders.
+2. Push `dev` and watch the workflow in
+   [GitHub Actions](https://github.com/ebaralaye/baralaye-com/actions).
+3. Verify the affected pages and images on `https://dev.baralaye.com`.
+4. Merge `dev` into `master` and push `master` to update the live site, then
+   verify it the same way.
+5. Pull on the other Mac.
+
 ### Database updates and promotion
 
 Code deployment does **not** synchronize MySQL content. Local, development,
@@ -56,6 +127,23 @@ and live databases must be updated separately.
    the approved changes to `baralaye_com`; preserve unrelated live records.
 5. Verify the live pages and retain the backup for recovery. Promote reviewed code
    to `master` separately when the update also requires code or image changes.
+
+There is no automated database deployment. The procedure that has been used:
+
+- Before changing a remote database, back it up twice: on the server in a
+  private backup directory outside the web folders, and as a copy on the Mac
+  in `~/Downloads/baralaye-db-backups/`. Back up local databases to the same
+  Mac folder before local changes.
+- Export with `mysqldump --single-transaction`. The database user cannot
+  `LOCK TABLES`.
+- Apply changes as SQL inside a transaction, so a failed statement does not
+  leave a partial update. Keep the SQL compatible with MySQL 5.5 (for example,
+  no MySQL 8 functions or `utf8mb4_0900_*` collations).
+- The development and live databases are `dev_baralaye_com` and `baralaye_com`.
+  `settings.php` chooses the database by hostname, so state the intended
+  database explicitly in command-line work.
+- Never print database passwords in terminals, logs, or notes. Read them from
+  the server's settings files instead of typing them on the command line.
 
 Prefer focused record updates over replacing an entire database. Do not import a
 local dump directly into live without checking for newer or environment-specific
@@ -79,6 +167,51 @@ GitHub Actions uses repository secrets for its deployment key and trusted SSH
 host information. Manage these through GitHub's Actions secrets settings;
 do not place their values in this README or committed scripts. Verify server
 host keys when establishing SSH access.
+
+### Server SSH keys on each Mac
+
+The server's SSH daemon is old. It does not accept `ed25519` keys, and modern
+RSA signatures are unreliable. Use an **ECDSA P-256** key, with a separate key
+for each Mac:
+
+```sh
+ssh-keygen -t ecdsa -b 256 -f ~/.ssh/<key-name>
+ssh-add --apple-use-keychain ~/.ssh/<key-name>
+```
+
+Send the `.pub` file privately to someone who already has access. They add it
+to the server account's `authorized_keys`. Then confirm the login from the new
+Mac with `ssh -i ~/.ssh/<key-name> <account>@<server>`. Store the passphrase in
+the Keychain, and never commit or share the private key.
+
+Current state: the second Mac has a working ECDSA key in its Keychain. The
+MacBook Pro has only `ed25519` and RSA keys, which the server rejects, so it
+needs its own ECDSA key added as described above before it can be used for
+server administration. Code deployment through GitHub Actions works from
+either Mac without server SSH access.
+
+### HTTPS certificates
+
+The server runs Apache 2.2. Both `baralaye.com` (with `www`) and
+`dev.baralaye.com` have their own `:443` virtual hosts:
+`sites-available/baralaye.com-ssl` and `sites-available/dev.baralaye.com-ssl`.
+`NameVirtualHost *:443` in `ports.conf` lets them share the port by SNI, with
+`baralaye.com` as the default. Without a dev `:443` vhost, HTTPS requests for
+dev fall through to the live site's files.
+
+Certificates are issued with `acme.sh` (root's `~/.acme.sh`) from Let's Encrypt
+using the webroot method. They are installed under
+`/etc/apache2/ssl/<domain>/` (`cert.pem`, `privkey.pem`, `chain.pem`). Root's
+crontab runs `acme.sh --cron` several times a day, renews about 30 days before
+expiry, and reloads Apache with `apache2ctl configtest` followed by a graceful
+reload. Both current certificates expire in late February 2027.
+
+- Always pass `--server letsencrypt` when issuing. The `acme.sh` default CA
+  (ZeroSSL) fails on this server.
+- Back up `/etc/apache2` before editing it, and run `apache2ctl configtest`
+  before any graceful reload.
+- The server clock runs about 70 minutes slow, so allow for that when reading
+  server timestamps and logs.
 
 ## Local environment
 
