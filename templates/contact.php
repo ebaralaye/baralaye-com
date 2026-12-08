@@ -22,21 +22,21 @@
       <div class="row">
         <div class="form-group col-sm-5 col-xs-12 <?php if(! empty($form_errors['email'])){echo 'has-error';} ?>">
           <label class="control-label" for="email">Email Address <span class="asterisk">*</span></label>
-          <input name="email" id="email" class="form-control required" type="text" value="<?php echo $form_values['email'] ?>" placeholder="Email Address *">
+          <input name="email" id="email" class="form-control required" type="text" value="<?php echo isset($form_values['email']) ? $form_values['email'] : ''; ?>" placeholder="Email Address *">
         </div>
         <div class="form-group col-sm-3 col-xs-6">
           <label class="control-label" for="first_name">First Name</label>
-          <input name="first_name" id="first_name" class="form-control" type="text" value="<?php echo $form_values['first_name'] ?>" placeholder="First Name">
+          <input name="first_name" id="first_name" class="form-control" type="text" value="<?php echo isset($form_values['first_name']) ? $form_values['first_name'] : ''; ?>" placeholder="First Name">
         </div>
         <div class="form-group col-sm-4 col-xs-6">
           <label class="control-label" for="last_name">Last Name</label>
-          <input name="last_name" id="last_name" class="form-control" type="text" value="<?php echo $form_values['last_name'] ?>" placeholder="Last Name">
+          <input name="last_name" id="last_name" class="form-control" type="text" value="<?php echo isset($form_values['last_name']) ? $form_values['last_name'] : ''; ?>" placeholder="Last Name">
         </div>
       </div>
       <div class="row">
         <div class="form-group col-xs-12 <?php if(! empty($form_errors['message'])){echo 'has-error';} ?>">
           <label class="control-label" for="message">Message <span class="asterisk">*</span></label>
-          <textarea name="message" id="message" class="form-control required" rows="6" placeholder="Message *"><?php echo $form_values['message'] ?></textarea>
+          <textarea name="message" id="message" class="form-control required" rows="6" placeholder="Message *"><?php echo isset($form_values['message']) ? $form_values['message'] : ''; ?></textarea>
         </div>
       </div>
       <div class="form-captcha">

@@ -359,7 +359,12 @@ function action_social(){
  * Contact Action
  */
 function action_contact(){
-  $form_values = array();
+  $form_values = array(
+    'email' => '',
+    'first_name' => '',
+    'last_name' => '',
+    'message' => '',
+  );
   $form_errors = array();
   global $response;
   $response['title'] .= ' - Contact';
