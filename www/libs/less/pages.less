@@ -8,11 +8,44 @@
   /** Home ----*/
 
   &.home {
+    position: relative;
     margin: -60px 0 0;
     max-width: none;
 
     @media (min-width: @screen-sm-min){
       margin: -120px 0 0;
+    }
+
+    // Keep bxSlider's fade layers below the intro.
+    .bx-wrapper {
+      position: relative;
+      z-index: 0;
+    }
+
+    .home-intro {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-sizing: border-box;
+      width: calc(~"100% - 32px");
+      max-width: 540px;
+      padding: 32px 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      color: #111;
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+
+      p {
+        margin: 0;
+      }
     }
 
     ul.bxslider {
@@ -98,6 +131,27 @@
     }
   }
 
+  /** Commissions ----
+   * Markup lives in the `pages` table row `commissions` (templates/pages.php), same as Statement/Biography above.
+   * Styles that format this page:
+   *   - template.less: .page-body (container margins/max-width), header/h1, main (col-sm-8 offset-2), section, h2, p, ul.list, ol.list, .btn
+   *   - Bootstrap 3.0.1 grid in the content: .row, .col-sm-7, .col-sm-5 (stack on phones, side by side from 768px)
+   *   - Bootstrap 3.0.1 .img-responsive for both photos
+   *   - Only rules below are Commissions-specific: space under each photo so stacked photos don't touch the text on phones,
+   *     and space under the "What I take on" list before the next row.
+   */
+
+  &.commissions {
+
+    .img-responsive {
+      margin: 0 0 25px 0;
+    }
+
+    ul.list {
+      margin-bottom: 25px;
+    }
+  }
+
   /** In Progress ----*/
 
   &.in-progress .body {
@@ -142,7 +196,7 @@
 
       h4 {
         display: inline-block;
-        margin-bottom: 10px;
+        margin-bottom: 0px;
         margin-left: 36%;
 
         @media (max-width: @screen-xs-max) {
@@ -181,7 +235,7 @@
         &.list {
 
           &.section {
-            list-style: none;
+            list-style: disc;
           }
 
           margin-left: 0;
@@ -197,13 +251,32 @@
 
           li {
             position: relative;
-            margin: 0 0 15px 0;
+            margin: 0 0 6px 0;
+            line-height: 180%;
             padding: 0;
 
-              &:last-child {
-                margin-bottom: 0;
+            time {
+              display: none;
+            }
+
+            &.first {
+              border-top: 1px dotted #ccc;
+              padding-top: 8px;
+              margin-top: 10px;
+              
+              time {
+                display:block;
               }
             }
+
+            &:first-child {
+              border-top: 0;
+            }
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
 
             &.square,
             &.disc {
@@ -261,7 +334,8 @@
             font-style: italic;
             padding-right: 10px;
             white-space: nowrap;
-
+	          display: none;
+		
             &.d-m {
               display: none;
             }
@@ -269,7 +343,7 @@
             @media (min-width: @screen-sm-min) {
               position: absolute;
               right: 100%;
-              top: 0;
+              top: 8px;
               padding-right: 25px;
             }
           }

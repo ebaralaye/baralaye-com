@@ -329,6 +329,16 @@ Another Mac may use a different checkout path and username. The database,
 `settings.php`, hosts entry, and Apache configuration are separate from Git.
 Cloning this repository alone does not recreate them.
 
+### Editor
+
+The preferred editor for this project is Vim, with the
+[NERDTree](https://www.vim.org/scripts/script.php?script_id=1658) plugin as the
+file explorer. Vim color schemes are set up following the
+[Vim color schemes guide](https://www.akamai.com/cloud/guides/vim-color-schemes);
+the current scheme is [gruvbox](https://github.com/morhetz/gruvbox), installed
+in `~/.vim/colors/gruvbox.vim` and enabled in `~/.vimrc` with
+`set background=dark` and `colorscheme gruvbox`.
+
 ## Recreate the environment on another Mac
 
 ### 1. Install prerequisites and clone

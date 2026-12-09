@@ -4,10 +4,13 @@ global $response;
 $items = $cv_items;
 
 echo "<ul class='section list outside ".$tag_key."'>";
+  $prev_year = null;
   foreach ($items as $item) {
     $item_tag_array = explode(',',$item['tags']);
     if(in_array($tag_str, $item_tag_array)) {
-      echo "<li class='item'>";
+      $is_first = ($prev_year === null || (string)$item['period_year'] !== $prev_year);
+      $prev_year = (string)$item['period_year'];
+      echo "<li class='item".($is_first ? " first" : "")."'>";
       if ($item['title_url']) echo "<a href=".$item['title_url'].">".$item['title']."</a>";
       else echo $item['title'];
       if ($item['title_sub']) {

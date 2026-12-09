@@ -4,6 +4,8 @@
  * Portal Action
  */
 function action_home($path){
+    global $response;
+    $response['json_ld'] = seo_person_schema();
     return file_get_contents('pages/home.htm');
 }
 
@@ -24,7 +26,8 @@ function action_pages($path){
   global $response;
   global $dbh;
   $page_title = preg_replace('/[^a-z]/', '', $path);
-  $response['title'] .= " - ".ucwords($page_title);
+  // Commissions uses a bare browser title (no name); other pages append theirs.
+  $response['title'] = ($page_title === 'commissions') ? ucwords($page_title) : $response['title']." - ".ucwords($page_title);
   $sql = 'SELECT * FROM pages WHERE name = ?';
   $sth = $dbh -> prepare($sql);
   $sth -> execute(array($page_title));
@@ -33,6 +36,9 @@ function action_pages($path){
     return action_404();
   }
   $response['meta_desc'] = seo_description(!empty($page['content_short']) ? $page['content_short'] : $page['content_long']);
+  if ($page_title === 'biography') {
+    $response['json_ld'] = seo_profile_page_schema();
+  }
   return render('pages', $page);
 }
 
@@ -100,11 +106,34 @@ function action_catalog($path){
     }
     $response['title'] .= " - "."&quot;".$product['title']."&quot;";
     $response['canonical_path'] = seo_work_path($product);
+    if ($catalog === 'portfolio') {
+      $response['json_ld'] = seo_artwork_schema($product);
+    }
     $response['meta_desc'] = !empty($product['description']) ? seo_description($product['description']) : seo_work_alt($product);
     if (!empty($product['image'])) {
       $response['og_image'] = '/images/art/' . $catalog . '/' . $product['id'] . '/large/' . $product['id'] . '-' . $product['image'] . '.jpg';
+      $response['og_image_alt'] = seo_text($product['title']);
     }
-    // Render
+    if ($catalog === 'exhibitions' && !empty($product['included_works'])) {
+      $work_ids = array_unique(array_filter(array_map('trim', explode(',', $product['included_works'])), 'strlen'));
+      if ($work_ids) {
+        $placeholders = implode(', ', array_fill(0, count($work_ids), '?'));
+        $sth = $dbh->prepare('SELECT id, title, name, url, image FROM portfolio WHERE id IN (' . $placeholders . ') AND status IS NOT NULL');
+        $sth->execute(array_values($work_ids));
+        $works_by_id = array();
+        foreach ($sth->fetchAll(PDO::FETCH_ASSOC) as $work) {
+          $works_by_id[$work['id']] = $work;
+        }
+
+        $product['included_portfolio_works'] = array();
+        foreach ($work_ids as $work_id) {
+          if (isset($works_by_id[$work_id])) {
+            $product['included_portfolio_works'][] = $works_by_id[$work_id];
+          }
+        }
+      }
+    }
+
     return render("catalog/detail", $product);
   }
 
@@ -164,6 +193,15 @@ function action_catalog($path){
         }
 
         if (count($products) > 0) {
+          if (!empty($catalog['image']) && strpos($catalog['image'], '://') === false) {
+            $response['og_image'] = '/' . ltrim($catalog['image'], '/');
+            $response['og_image_alt'] = seo_text($catalog['title']);
+          }
+          else if (!empty($products[0]['image'])) {
+            $type = !empty($catalog['type']) ? $catalog['type'] : 'portfolio';
+            $response['og_image'] = seo_work_image($products[0], $type);
+            $response['og_image_alt'] = !empty($products[0]['title']) ? seo_text($products[0]['title']) : ('Untitled work ' . $products[0]['id']);
+          }
           return render("catalog/list", array('products' => $products, 'catalog' => $catalog));
         }
       }
@@ -359,7 +397,12 @@ function action_social(){
  * Contact Action
  */
 function action_contact(){
-  $form_values = array();
+  $form_values = array(
+    'email' => '',
+    'first_name' => '',
+    'last_name' => '',
+    'message' => '',
+  );
   $form_errors = array();
   global $response;
   $response['title'] .= ' - Contact';
