@@ -1,7 +1,9 @@
 <div class="page-body catalog">
   <div class="header">
     <h1><?= $catalog['title']; ?></h1>
-    <?php if ($catalog['description'] != null) {echo "<p>".$catalog['description']."</p>";} ?>
+    <?php if (!empty($catalog['description'])): ?>
+      <p><?= seo_escape(seo_text($catalog['description'])); ?></p>
+    <?php endif; ?>
   </div>
   <ul class="item-list catalog">
     <?php foreach ($products as $product_index => $product): ?>

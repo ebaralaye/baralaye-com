@@ -3,6 +3,7 @@
     <ul>
       <li class="exhibitions"><a href="/exhibitions">Exhibitions</a>
       <li class="available"><a href="/available">Available</a>
+  <li><a href="/commissions">Commissions</a></li>
       <li class="archive"><a href="/archive">Archive</a>
         <!--<ul>
           <li><a href="/archive/drawings">Drawings</a></li>

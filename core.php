@@ -61,7 +61,7 @@ function route($path) {
   else if ($path == '/cv') {
     return "cv";
   }
-  else if($path_rootDir == 'statement' || $path_rootDir == 'biography') {
+  else if($path_rootDir == 'statement' || $path_rootDir == 'biography' || $path_rootDir == 'commissions') {
     return "pages";
   }
   else {

@@ -7105,12 +7105,22 @@ ul.social-btns .btn-s.purchase {
   /** Info ----*/
   /** Web ----*/
   /** Statement/Biography ----*/
+  /** Commissions ----
+   * Markup lives in the `pages` table row `commissions` (templates/pages.php), same as Statement/Biography above.
+   * Styles that format this page:
+   *   - template.less: .page-body (container margins/max-width), header/h1, main (col-sm-8 offset-2), section, h2, p, ul.list, ol.list, .btn
+   *   - Bootstrap 3.0.1 grid in the content: .row, .col-sm-7, .col-sm-5 (stack on phones, side by side from 768px)
+   *   - Bootstrap 3.0.1 .img-responsive for both photos
+   *   - Only rules below are Commissions-specific: space under each photo so stacked photos don't touch the text on phones,
+   *     and space under the "What I take on" list before the next row.
+   */
   /** In Progress ----*/
   /** Resume/CV ----*/
   /** News ---- */
   /** links ----*/
 }
 .page-body.home {
+  position: relative;
   margin: -60px 0 0;
   max-width: none;
 }
@@ -7118,6 +7128,33 @@ ul.social-btns .btn-s.purchase {
   .page-body.home {
     margin: -120px 0 0;
   }
+}
+.page-body.home .bx-wrapper {
+  position: relative;
+  z-index: 0;
+}
+.page-body.home .home-intro {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 540px;
+  padding: 32px 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #111;
+}
+.page-body.home .home-intro h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.page-body.home .home-intro p {
+  margin: 0;
 }
 .page-body.home ul.bxslider {
   padding-left: 0;
@@ -7205,6 +7242,12 @@ ul.social-btns .btn-s.purchase {
   display: block;
   margin: 0 auto 25px auto;
 }
+.page-body.commissions .img-responsive {
+  margin: 0 0 25px 0;
+}
+.page-body.commissions ul.list {
+  margin-bottom: 25px;
+}
 .page-body.in-progress .body {
   height: 450px;
 }
@@ -7235,7 +7278,7 @@ ul.social-btns .btn-s.purchase {
 }
 .page-body.resume section h4 {
   display: inline-block;
-  margin-bottom: 10px;
+  margin-bottom: 0px;
   margin-left: 36%;
 }
 @media (max-width: 767px) {
@@ -7272,7 +7315,7 @@ ul.social-btns .btn-s.purchase {
   padding: 0;
 }
 .page-body.resume section ul.list.section {
-  list-style: none;
+  list-style: disc;
 }
 .page-body.resume section ul.list .phone,
 .page-body.resume section ul.list .street,
@@ -7282,8 +7325,23 @@ ul.social-btns .btn-s.purchase {
 }
 .page-body.resume section ul.list li {
   position: relative;
-  margin: 0 0 15px 0;
+  margin: 0 0 6px 0;
+  line-height: 180%;
   padding: 0;
+}
+.page-body.resume section ul.list li time {
+  display: none;
+}
+.page-body.resume section ul.list li.first {
+  border-top: 1px dotted #ccc;
+  padding-top: 8px;
+  margin-top: 10px;
+}
+.page-body.resume section ul.list li.first time {
+  display: block;
+}
+.page-body.resume section ul.list li:first-child {
+  border-top: 0;
 }
 .page-body.resume section ul.list li:last-child {
   margin-bottom: 0;
@@ -7336,6 +7394,7 @@ ul.social-btns .btn-s.purchase {
   font-style: italic;
   padding-right: 10px;
   white-space: nowrap;
+  display: none;
 }
 .page-body.resume section ul.list time.d-m {
   display: none;
@@ -7344,7 +7403,7 @@ ul.social-btns .btn-s.purchase {
   .page-body.resume section ul.list time {
     position: absolute;
     right: 100%;
-    top: 0;
+    top: 8px;
     padding-right: 25px;
   }
 }
@@ -7754,6 +7813,92 @@ ul.item-list.videos > li.item a {
 .page-body.catalog-item .image img {
   max-width: 100%;
   max-height: 600px;
+}
+.page-body.catalog-item.exhibition-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.page-body.catalog-item.exhibition-detail .exhibition-gallery,
+.page-body.catalog-item.exhibition-detail .exhibition-info {
+  display: contents;
+}
+.page-body.catalog-item.exhibition-detail .exhibition-info > .title {
+  grid-row: 1;
+}
+.page-body.catalog-item.exhibition-detail .exhibition-gallery > .image-slider,
+.page-body.catalog-item.exhibition-detail .exhibition-gallery > .image {
+  width: 100%;
+  min-width: 0;
+}
+@media (min-width: 992px) {
+  .page-body.catalog-item.exhibition-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "info image thumbnails" ". works .";
+    align-items: center;
+  }
+  .page-body.catalog-item.exhibition-detail .exhibition-info {
+    display: block;
+    grid-area: info;
+  }
+  .page-body.catalog-item.exhibition-detail .exhibition-info > .title,
+  .page-body.catalog-item.exhibition-detail .exhibition-info > .details,
+  .page-body.catalog-item.exhibition-detail .exhibition-gallery > .image-slider,
+  .page-body.catalog-item.exhibition-detail .exhibition-gallery > .image,
+  .page-body.catalog-item.exhibition-detail .exhibition-gallery > .image-poplets {
+    float: none !important;
+    width: auto;
+    left: auto;
+    right: auto;
+    margin: 0;
+  }
+  .page-body.catalog-item.exhibition-detail .exhibition-info > .title {
+    margin-bottom: 16px;
+  }
+  .page-body.catalog-item.exhibition-detail .exhibition-gallery > .image-slider,
+  .page-body.catalog-item.exhibition-detail .exhibition-gallery > .image {
+    grid-area: image;
+  }
+  .page-body.catalog-item.exhibition-detail .exhibition-gallery > .image-poplets {
+    grid-area: thumbnails;
+  }
+}
+.page-body.catalog-item .included-works {
+  margin: 48px 0 24px;
+  text-align: center;
+}
+.page-body.catalog-item .included-works h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.page-body.catalog-item .included-works ul {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0;
+  padding: 4px 4px 8px;
+}
+.page-body.catalog-item .included-works li {
+  flex: 0 0 96px;
+}
+.page-body.catalog-item .included-works li:first-child {
+  margin-left: auto;
+}
+.page-body.catalog-item .included-works li:last-child {
+  margin-right: auto;
+}
+.page-body.catalog-item .included-works a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.page-body.catalog-item .included-works img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
 }
 .page-body.catalog-item ul.image-poplets {
   padding-left: 0;

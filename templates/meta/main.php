@@ -13,4 +13,15 @@
 <meta property="og:description" content="<?= seo_escape(seo_description($meta_desc)); ?>">
 <?php if (!empty($og_image)): ?>
 <meta property="og:image" content="<?= seo_escape(seo_url($og_image)); ?>">
+<?php if (!empty($og_image_alt)): ?>
+<meta property="og:image:alt" content="<?= seo_escape(seo_text($og_image_alt)); ?>">
+<?php endif; ?>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<?= seo_escape(seo_url($og_image)); ?>">
+<?php if (!empty($og_image_alt)): ?>
+<meta name="twitter:image:alt" content="<?= seo_escape(seo_text($og_image_alt)); ?>">
+<?php endif; ?>
+<?php endif; ?>
+<?php if (!empty($json_ld)): ?>
+<script type="application/ld+json"><?= seo_json_ld($json_ld); ?></script>
 <?php endif; ?>

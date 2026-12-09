@@ -226,6 +226,110 @@ ul.item-list {
     }
   }
 
+  &.exhibition-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    .exhibition-gallery,
+    .exhibition-info {
+      display: contents;
+    }
+
+    .exhibition-info > .title {
+      grid-row: 1;
+    }
+
+    .exhibition-gallery > .image-slider,
+    .exhibition-gallery > .image {
+      width: 100%;
+      min-width: 0;
+    }
+
+    @media (min-width: @screen-md-min) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-areas: "info image thumbnails" ". works .";
+      align-items: center;
+
+      .exhibition-info {
+        display: block;
+        grid-area: info;
+      }
+
+      .exhibition-info > .title,
+      .exhibition-info > .details,
+      .exhibition-gallery > .image-slider,
+      .exhibition-gallery > .image,
+      .exhibition-gallery > .image-poplets {
+        float: none !important;
+        width: auto;
+        left: auto;
+        right: auto;
+        margin: 0;
+      }
+
+      .exhibition-info > .title {
+        margin-bottom: 16px;
+      }
+
+      .exhibition-gallery > .image-slider,
+      .exhibition-gallery > .image {
+        grid-area: image;
+      }
+
+      .exhibition-gallery > .image-poplets {
+        grid-area: thumbnails;
+      }
+
+      .included-works {
+      }
+    }
+  }
+
+  .included-works {
+    margin: 48px 0 24px;
+    text-align: center;
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    ul {
+      .list-unstyled();
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      margin: 0;
+      padding: 4px 4px 8px;
+    }
+
+    li {
+      flex: 0 0 96px;
+
+      &:first-child {
+        margin-left: auto;
+      }
+
+      &:last-child {
+        margin-right: auto;
+      }
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    img {
+      display: block;
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+    }
+  }
+
   ul.image-poplets {
     .list-unstyled();
     .make-md-column(3);

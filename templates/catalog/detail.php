@@ -1,25 +1,39 @@
-<div class="page-body catalog-item">
-  <h1 class="title v-align <?php if($title_type != null){ echo $title_type; }; ?>"><?= $title; ?></h1>
+<?php $has_included_works = !empty($included_portfolio_works); ?>
+<div class="page-body catalog-item<?= $has_included_works ? ' exhibition-detail' : ''; ?>">
+  <?php if (!$has_included_works): ?>
+    <h1 class="title v-align <?php if($title_type != null){ echo $title_type; }; ?>"><?= $title; ?></h1>
+  <?php endif; ?>
   <?php $poplets = explode(',', isset($image_poplets) ? $image_poplets : ''); ?>
+  <?php if ($has_included_works): ?>
+    <div class="exhibition-gallery">
+  <?php endif; ?>
   <?php if (count($poplets) > 1): ?>
-    <div class="image-slider v-align">
+    <div class="image-slider<?= empty($included_portfolio_works) ? ' v-align' : ''; ?>">
       <ul class="bxslider catalog">
         <?php foreach($poplets as $poplet): ?>
           <li><a href="/images/art/<?= $catalog ?>/<?= $id ?>/large/<?= $id.'-'.$poplet ?>.jpg" data-fancybox="gallery-1"><img src="/images/art/<?= $catalog ?>/<?= $id ?>/large/<?= $id.'-'.$poplet ?>.jpg" alt="<?= seo_escape(seo_work_alt(array('title' => $title, 'id' => $id, 'medium' => isset($medium) ? $medium : null), $poplet)); ?>" /></a></li>
         <?php endforeach; ?>
       </ul>
     </div>
-    <ul id="bx-pager" class="image-poplets v-align">
+    <ul id="bx-pager" class="image-poplets<?= empty($included_portfolio_works) ? ' v-align' : ''; ?>">
       <?php foreach($poplets as $key => $poplet): ?>
         <li><a data-slide-index="<?= $key ?>" href=""><img src="/images/art/<?= $catalog ?>/<?= $id ?>/small/<?= $id.'-'.$poplet ?>.jpg" alt="<?= seo_escape(seo_work_alt(array('title' => $title, 'id' => $id), $key + 1)); ?>" /></a></li>
         <!-- // Run vertical align as each poplet loads -->
       <?php endforeach; ?>
     </ul>
   <?php else: ?>
-    <div class="image v-align">
+    <div class="image<?= empty($included_portfolio_works) ? ' v-align' : ''; ?>">
       <a href="/images/art/<?= $catalog ?>/<?= $id ?>/large/<?= $id . (!empty($image) ? '-' . $image : '') ?>.jpg"><img class="main" src="/images/art/<?= $catalog ?>/<?= $id ?>/large/<?= $id . (!empty($image) ? '-' . $image : '') ?>.jpg" alt="<?= seo_escape(seo_work_alt(array('title' => $title, 'id' => $id, 'medium' => isset($medium) ? $medium : null))); ?>" /></a>
     </div>
     <script type="text/javascript">Baralaye.Template.VAlign();</script>
+  <?php endif; ?>
+  <?php if ($has_included_works): ?>
+      <?php include 'templates/catalog/included-works.php'; ?>
+    </div>
+  <?php endif; ?>
+  <?php if ($has_included_works): ?>
+    <div class="exhibition-info">
+      <h1 class="title <?= seo_escape($title_type); ?>"><?= $title; ?></h1>
   <?php endif; ?>
   <div class="details">
   <!-- status: 1 - for sale, show price, 2 - for sale, hidden price (inquire), 3 not for sale -->
@@ -30,13 +44,13 @@
           <?php if ($catalog == "exhibitions"): ?>
             <li class="period"><?= date("m/d/Y", strtotime($period_from))." - ".date("m/d/Y", strtotime($period_to)); ?></li>
             <?php if ($press_release != NULL): ?>
-              <li class="press-release"><a href="/images/art/exhibitions/<?= $id ?>/docs/press-release.pdf">Press Release</a></li>
+	      <li class="press-release"><a href="/docs/exhibitions/press/<?= $id ?>_<?= $name ?>_press-release.pdf">Press Release</a></li>
             <?php endif; ?>
             <?php if ($statement != NULL): ?>
-              <li class="statement"><a href="/images/art/exhibitions/<?= $id ?>/docs/statement.pdf">Curatorial Statement</a></li>
+              <li class="statement"><a href="/docs/exhibitions/statement/<?= $id ?>_<?= $name ?>_statement.pdf">Curatorial Statement</a></li>
             <?php endif; ?>
             <?php if ($press != NULL): ?>
-              <li class="press"><a href="/images/art/exhibitions/<?= $id ?>/docs/press.pdf">Selected Press</a></li>
+              <li class="press"><a href="/docs/exhibitions/press/<?= $id ?>_<?= $name ?>_press.pdf">Selected Press</a></li>
             <?php endif; ?>
           <!-- // Portfolio -->
           <?php else: ?>
@@ -73,4 +87,7 @@
       <?php endif; ?>
     </ul>
   </div>
+  <?php if ($has_included_works): ?>
+    </div>
+  <?php endif; ?>
 </div>
