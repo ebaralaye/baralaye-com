@@ -4,6 +4,8 @@
  * Portal Action
  */
 function action_home($path){
+    global $response;
+    $response['json_ld'] = seo_person_schema();
     return file_get_contents('pages/home.htm');
 }
 
@@ -34,6 +36,9 @@ function action_pages($path){
     return action_404();
   }
   $response['meta_desc'] = seo_description(!empty($page['content_short']) ? $page['content_short'] : $page['content_long']);
+  if ($page_title === 'biography') {
+    $response['json_ld'] = seo_profile_page_schema();
+  }
   return render('pages', $page);
 }
 
@@ -101,6 +106,9 @@ function action_catalog($path){
     }
     $response['title'] .= " - "."&quot;".$product['title']."&quot;";
     $response['canonical_path'] = seo_work_path($product);
+    if ($catalog === 'portfolio') {
+      $response['json_ld'] = seo_artwork_schema($product);
+    }
     $response['meta_desc'] = !empty($product['description']) ? seo_description($product['description']) : seo_work_alt($product);
     if (!empty($product['image'])) {
       $response['og_image'] = '/images/art/' . $catalog . '/' . $product['id'] . '/large/' . $product['id'] . '-' . $product['image'] . '.jpg';
