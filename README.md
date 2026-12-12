@@ -4,20 +4,42 @@ PHP website with MySQL content and Less styles compiled to CSS.
 
 ## Development and live environments
 
-Both remote environments are hosted on the same DigitalOcean Droplet, with
-separate website folders, application settings, and MySQL databases.
+Both remote environments are hosted on the same DigitalOcean Droplet,
+`baralaye-com-2026` (region `nyc3`), with separate website folders, application
+settings, and MySQL databases. The sites moved to this server from the previous
+droplet on December 12, 2026.
 
 | Environment | Website | Deployment branch | Application folder | Document root | Database |
 | --- | --- | --- | --- | --- | --- |
 | Development | `https://dev.baralaye.com` | `dev` | `/var/www/dev.baralaye.com` | `/var/www/dev.baralaye.com/www` | `dev_baralaye_com` |
 | Live | `https://baralaye.com` | `master` | `/var/www/baralaye.com` | `/var/www/baralaye.com/www` | `baralaye_com` |
 
-The server was last checked on October 12, 2026: PHP 5.3.10 and MySQL 5.5.37.
-Local PHP 8.3 and MySQL 8.0 are newer, so successful local checks alone do not
-establish server compatibility. Keep deployed PHP syntax compatible with the
-remote runtime until it is upgraded, and verify SQL changes against the server's
-MySQL version. The local Node build scripts run on the development computer;
-the remote PHP runtime does not execute them.
+### Server
+
+Checked on December 12, 2026:
+
+| Item | Server |
+| --- | --- |
+| Operating system | Ubuntu 24.04.5 LTS (64-bit) |
+| Web server | Apache 2.4 |
+| PHP | 8.3 |
+| MySQL | 8.0 |
+| Disk / memory | 50 GB SSD; 2 GB RAM plus 2 GB swap |
+| Firewall | UFW, allowing only SSH (22), HTTP (80), and HTTPS (443) |
+| Time zone | `America/New_York`, clock synchronized over the network |
+| HTTPS | Let's Encrypt certificates managed by Certbot; see [HTTPS certificates](#https-certificates) |
+| Monitoring | DigitalOcean monitoring enabled |
+| phpMyAdmin | Intentionally not installed on the server |
+
+Deployed files are owned by `deploy_user`, which is a member of the `www-data`
+group.
+
+The server now runs the same PHP 8.3 and MySQL 8.0 major versions as the local
+MAMP setup, so local checks are a closer match than before. Still verify changes
+on `https://dev.baralaye.com` before promoting them to live, because server
+configuration, file permissions, and content differ from local. The local Node
+build scripts run on the development computer; the remote PHP runtime does not
+execute them.
 
 ### Deploying from two Macs
 
@@ -84,7 +106,13 @@ updates the live site. The workflow can also be started manually from GitHub
 Actions using the intended branch.
 
 The workflow downloads the committed files, transfers them over SSH, then
-checks `/cv` for a successful response containing “Curriculum Vitae”. Check the
+checks that environment's `https://` `/cv` page for a successful response
+containing “Curriculum Vitae” (development included, now that dev serves HTTPS).
+
+The workflow connects over SSH as `deploy_user`. It reads the server address
+from the `DROPLET_HOST` repository secret and the trusted host keys from
+`DROPLET_KNOWN_HOSTS`, so the workflow file contains no server address. The
+deployment key comes from the `DROPLET_DEPLOY_KEY` secret. Check the
 workflow result and the affected pages after each deployment; the CV check does
 not cover every route, image, or database change.
 
@@ -137,8 +165,10 @@ There is no automated database deployment. The procedure that has been used:
 - Export with `mysqldump --single-transaction`. The database user cannot
   `LOCK TABLES`.
 - Apply changes as SQL inside a transaction, so a failed statement does not
-  leave a partial update. Keep the SQL compatible with MySQL 5.5 (for example,
-  no MySQL 8 functions or `utf8mb4_0900_*` collations).
+  leave a partial update. The server runs MySQL 8.0 with strict SQL mode
+  (`ONLY_FULL_GROUP_BY`, `STRICT_TRANS_TABLES`, and others) and the
+  `utf8mb4_0900_*` default collation, so test SQL on dev before applying it to
+  live.
 - The development and live databases are `dev_baralaye_com` and `baralaye_com`.
   `settings.php` chooses the database by hostname, so state the intended
   database explicitly in command-line work.
@@ -220,8 +250,8 @@ same old values.
 
 **7. Known quirks**
 
-- The server clock runs about 70 minutes slow, so its file and dump times
-  look earlier than the Mac's. Name backups with the Mac's time.
+- The server clock uses `America/New_York` and is synchronized, so its file
+  and dump times match Eastern time on the Mac.
 - The database user cannot `LOCK TABLES`; always use
   `--single-transaction --skip-lock-tables`.
 - `portfolio.tags` and `portfolio_catalogs.tags` must be comma-separated with
@@ -259,48 +289,45 @@ host keys when establishing SSH access.
 
 ### Server SSH keys on each Mac
 
-The server's SSH daemon is old. It does not accept `ed25519` keys, and modern
-RSA signatures are unreliable. Use an **ECDSA P-256** key, with a separate key
-for each Mac:
+The server's SSH daemon accepts modern key types, including `ed25519`, as well
+as ECDSA and RSA keys. Use a separate key for each Mac:
 
 ```sh
-ssh-keygen -t ecdsa -b 256 -f ~/.ssh/<key-name>
+ssh-keygen -t ed25519 -f ~/.ssh/<key-name>
 ssh-add --apple-use-keychain ~/.ssh/<key-name>
 ```
 
 Send the `.pub` file privately to someone who already has access. They add it
 to the server account's `authorized_keys`. Then confirm the login from the new
-Mac with `ssh -i ~/.ssh/<key-name> <account>@<server>`. Store the passphrase in
-the Keychain, and never commit or share the private key.
+Mac. Store the passphrase in the Keychain, and never commit or share the
+private key.
 
-Current state: the second Mac has a working ECDSA key in its Keychain. The
-MacBook Pro has only `ed25519` and RSA keys, which the server rejects, so it
-needs its own ECDSA key added as described above before it can be used for
-server administration. Code deployment through GitHub Actions works from
-either Mac without server SSH access.
+On the MacBook Pro, the SSH configuration defines the alias `baralaye-new` for
+this server, so `ssh baralaye-new` connects with the right account and key.
+Keep the server address, account names, and key locations in the private SSH
+configuration, not in this README. Code deployment through GitHub Actions works
+from either Mac without server SSH access.
 
 ### HTTPS certificates
 
-The server runs Apache 2.2. Both `baralaye.com` (with `www`) and
-`dev.baralaye.com` have their own `:443` virtual hosts:
-`sites-available/baralaye.com-ssl` and `sites-available/dev.baralaye.com-ssl`.
-`NameVirtualHost *:443` in `ports.conf` lets them share the port by SNI, with
-`baralaye.com` as the default. Without a dev `:443` vhost, HTTPS requests for
-dev fall through to the live site's files.
+The server runs Apache 2.4. Both `baralaye.com` (with `www`) and
+`dev.baralaye.com` have their own `:443` virtual hosts, served by SNI. HTTP
+requests are redirected to `https`.
 
-Certificates are issued with `acme.sh` (root's `~/.acme.sh`) from Let's Encrypt
-using the webroot method. They are installed under
-`/etc/apache2/ssl/<domain>/` (`cert.pem`, `privkey.pem`, `chain.pem`). Root's
-crontab runs `acme.sh --cron` several times a day, renews about 30 days before
-expiry, and reloads Apache with `apache2ctl configtest` followed by a graceful
-reload. Both current certificates expire in late February 2027.
+Certificates come from Let's Encrypt and are managed by Certbot, which stores
+them under `/etc/letsencrypt/live/<certificate-name>/`. One certificate covers
+`baralaye.com` and `www.baralaye.com`; a second covers `dev.baralaye.com`. The
+`certbot.timer` systemd timer checks for renewal twice a day, and after a
+successful renewal the deploy hook
+`/etc/letsencrypt/renewal-hooks/deploy/reload-apache.sh` reloads Apache, so no
+manual renewal is needed. Check status and expiry with `certbot certificates`,
+and test renewal with `certbot renew --dry-run`.
 
-- Always pass `--server letsencrypt` when issuing. The `acme.sh` default CA
-  (ZeroSSL) fails on this server.
 - Back up `/etc/apache2` before editing it, and run `apache2ctl configtest`
-  before any graceful reload.
-- The server clock runs about 70 minutes slow, so allow for that when reading
-  server timestamps and logs.
+  before any reload.
+- After changing certificates or virtual hosts, confirm that `https://baralaye.com`,
+  `https://www.baralaye.com`, and `https://dev.baralaye.com` each serve the
+  right site with a valid certificate.
 
 ## Local environment
 
@@ -722,7 +749,8 @@ The main menu is hardcoded in `templates/menus/main.php`. Adding a
 if the new page should appear in the Work dropdown or as a submenu.
 Design has a submenu for Seating (`/design/seating`), Lighting
 (`/design/lighting`), and Tables (`/design/table`), following the same
-pattern as Sculpture.
+pattern as Sculpture. News (`/news`) is listed under About. Social links in the
+templates use `https`.
 
 ### How to add a new category page
 
