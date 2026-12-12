@@ -38,16 +38,16 @@
       <li><a href="/biography">Biography</a></li>
       <li><a href="/statement">Statement</a></li>
       <li><a href="/process">Process</a></li>
-    </ul>
-  </li>
-  <li><a href="/contact">Contact</a>
-    <ul>
-      <li><a href="/social">Social</a></li>
       <li><a href="/news">News</a>
         <ul>
           <li><a href="/news/archive">Archive</a></li>
         </ul>
       </li>
+    </ul>
+  </li>
+  <li><a href="/contact">Contact</a>
+    <ul>
+      <li><a href="/social">Social</a></li>
     </ul>
   </li>
 </ul>

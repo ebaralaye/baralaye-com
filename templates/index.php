@@ -63,7 +63,7 @@
     <script type="text/javascript">try{Typekit.load();}catch(e){}</script>
 
     <!-- JS: Pinterest (for pin button) -->
-    <script type="text/javascript" src="//assets.pinterest.com/js/pinit.js"></script>
+    <script type="text/javascript" src="https://assets.pinterest.com/js/pinit.js"></script>
   </head>
   <body>
     <?= $analytics; ?>
