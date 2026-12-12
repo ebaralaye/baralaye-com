@@ -39,7 +39,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           case "$BRANCH" in
-            dev) destination=/var/www/dev.baralaye.com; url=http://dev.baralaye.com/cv ;;
+            dev) destination=/var/www/dev.baralaye.com; url=https://dev.baralaye.com/cv ;;
             master) destination=/var/www/baralaye.com; url=https://baralaye.com/cv ;;
             *) exit 1 ;;
           esac
@@ -47,7 +47,7 @@ jobs:
             --exclude=settings.php --exclude=database/ \
             --exclude=.github/ --exclude=node_modules/ --exclude=.DS_Store \
             -e 'ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes' \
-            "$RUNNER_TEMP/site/" "deploy_user@107.170.131.77:$destination/"
+            "$RUNNER_TEMP/site/" "deploy_user@${{ secrets.DROPLET_HOST }}:$destination/"
           curl --fail --silent --show-error --retry 3 "$url" -o "$RUNNER_TEMP/deployed-cv.html"
           grep -q 'Curriculum Vitae' "$RUNNER_TEMP/deployed-cv.html"
       - name: Remove temporary SSH key
