@@ -40,8 +40,8 @@ function seo_description($value) {
 }
 function seo_person_same_as() {
     return array(
-        'http://instagram.com/baralaye',
-        'http://facebook.com/baralaye',
+        'https://instagram.com/baralaye',
+        'https://facebook.com/baralaye',
         'https://www.youtube.com/channel/UCSSMOL7YiDCuW9TTpoPvZ_Q',
         'https://www.linkedin.com/in/ebaralaye'
     );
