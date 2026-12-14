@@ -5,8 +5,40 @@
  */
 function action_home($path){
     global $response;
+    global $dbh;
     $response['json_ld'] = seo_person_schema();
-    return file_get_contents('pages/home.htm');
+
+    // Homepage content comes from the pages_home table (carousel slides + a random intro).
+    // Falls back to the static pages/home.htm if the table is missing or has no slides.
+    $slides = array();
+    $intro = false;
+    try {
+        $sth = $dbh -> query("SELECT carousel_type, carousel_image FROM pages_home WHERE section = 'carousel' ORDER BY id");
+        foreach ($sth -> fetchAll() as $row) {
+            // carousel_image is "{work id}-{image number}" (e.g. 100-4, exg-125-1)
+            $work_id = preg_replace('/-\d+$/', '', $row['carousel_image']);
+            $is_exhibition = ($row['carousel_type'] === 'exhibition');
+            $catalog = $is_exhibition ? 'exhibitions' : 'portfolio';
+            $sth_work = $dbh -> prepare('SELECT id, name, title, url FROM '.$catalog.' WHERE id = ?');
+            $sth_work -> execute(array($work_id));
+            $work = $sth_work -> fetch();
+            if (!$work) continue; // skip slides whose work no longer exists
+            $work_slug = ($work['name']) ? $work['name'] : $work['id'];
+            $slides[] = array(
+                'url'   => ($is_exhibition ? '/exhibitions' : $work['url']).'/'.$work_slug,
+                'image' => '/images/art/'.$catalog.'/'.$work['id'].'/large/'.$row['carousel_image'].'.jpg',
+                'title' => $work['title'],
+            );
+        }
+        $intro = $dbh -> query("SELECT intro_title, intro_content FROM pages_home WHERE section = 'body' ORDER BY RAND() LIMIT 1") -> fetch();
+    } catch (PDOException $e) {
+        $slides = array();
+    }
+
+    if (empty($slides)) {
+        return file_get_contents('pages/home.htm');
+    }
+    return render('home', array('slides' => $slides, 'intro' => $intro));
 }
 
 /**
