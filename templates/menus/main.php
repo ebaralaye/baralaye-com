@@ -3,7 +3,6 @@
     <ul>
       <li class="exhibitions"><a href="/exhibitions">Exhibitions</a>
       <li class="available"><a href="/available">Available</a>
-  <li><a href="/commissions">Commissions</a></li>
       <li class="archive"><a href="/archive">Archive</a>
         <!--<ul>
           <li><a href="/archive/drawings">Drawings</a></li>
@@ -18,7 +17,19 @@
           <li><a href="/design/table">Tables</a></li>
         </ul>
       </li>
-      <li><a href="/pottery">Pottery</a></li>
+      <li>
+        <a href="/ceramics">Ceramics</a>
+        <ul>
+          <li><a href="/ceramics/pottery">Pottery</a></li>
+          <li>
+            <a href="/ceramics/vessels">Vessels</a>
+            <ul>
+              <!--<li><a href="/ceramics/vessels/vases">Vases</a></li>
+              <li><a href="/ceramics/vessels/urns">Urns</a></li>-->
+            </ul>
+          </li>
+        </ul>
+      </li>
       <!-- <li><a href="/textiles">Textiles</a></li> -->
       <li><a href="/sculpture">Sculpture</a>
         <ul>
@@ -37,6 +48,7 @@
       </li>
       <li><a href="/biography">Biography</a></li>
       <li><a href="/statement">Statement</a></li>
+      <li><a href="/commissions">Commissions</a></li>
       <li><a href="/process">Process</a></li>
       <li><a href="/news">News</a>
         <ul>
