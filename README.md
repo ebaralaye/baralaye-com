@@ -64,6 +64,44 @@ have not been committed, and SSH keys do not sync. To keep both checkouts aligne
    Neither Mac's local database updates the other's.
 4. Work and push on `dev`. Merge into `master` only when promoting to live.
 
+### Syncing between two Macs
+
+Unreviewed work is committed on the `wip` branch, which is pushed to the public
+GitHub repository so both Macs can share it. `wip` never deploys: the deploy
+workflow runs only for pushes to `dev` and `master`. When work on `wip` is
+approved, merge it into `dev` (which deploys to the development site). Promote
+`dev` to live by merging `dev` into `master` with `--no-ff`.
+
+The MacBook Pro holds the main copy of the local database.
+
+Use `_tools/sync-macs.sh` from the checkout:
+
+1. On the Mac you just worked on, run `_tools/sync-macs.sh push`. It refuses to
+   run unless the current branch is `wip`. It commits any changes with a
+   `WIP:` message, pushes `origin wip`, and saves the local database
+   `baralaye_com_local` to
+   `~/Downloads/baralaye-sync/baralaye_com_local-<timestamp>.sql.gz`. Before
+   committing, it refuses `settings.php`, `*.sql`, `*.sql.gz`, and changes
+   whose new lines contain a login secret or an IP address.
+2. Copy that dump to the other Mac, into
+   `~/Downloads/baralaye-sync/incoming/`. The assistant does this by copying
+   the file through its own computer; you can also use AirDrop or a shared
+   folder.
+3. On the other Mac, run `_tools/sync-macs.sh pull`, or
+   `_tools/sync-macs.sh pull /path/to/dump.sql.gz`. It pulls `wip`, backs up
+   the local database to `~/Downloads/baralaye-sync/pre-pull-<timestamp>.sql.gz`,
+   and replaces the local database with the newest dump in `incoming/` (or the
+   dump you name).
+
+Only the 3 most recent dumps and backups are kept in
+`~/Downloads/baralaye-sync`.
+
+Local MySQL portfolio changes must also be made in Airtable, so that Airtable
+and the local databases match. Blank Airtable fields get filled from the local
+database; overwriting an existing Airtable value is reviewed first.
+
+Never commit `settings.php` or database dumps.
+
 ### Git and GitHub credentials
 
 Set these up the same way on **both** Macs. The remote uses HTTPS
