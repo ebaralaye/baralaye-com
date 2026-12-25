@@ -209,3 +209,45 @@ function seo_work_page_title($work_title, $catalog_title) {
     }
     return $title;
 }
+function seo_page_title($parts, $with_name = false) {
+    if (!is_array($parts)) {
+        $parts = array($parts);
+    }
+    $clean = array();
+    foreach ($parts as $part) {
+        $part = seo_normalize_title_part(seo_text($part));
+        if ($part !== '') {
+            $clean[] = $part;
+        }
+    }
+    $title = implode(' – ', $clean);
+    if ($with_name) {
+        $title = ($title === '' ? '' : $title . ' | ') . 'Ebitenyefa Baralaye';
+    }
+    return $title;
+}
+// Browser-tab label for a work: pieces with no real title (empty, "Untitled",
+// or purely numeric) read "Untitled (YEAR)", or "Untitled" when there is no year.
+// Only the <title>/og:title use this; the title shown on the page is unchanged.
+function seo_work_title_label($title, $date = null) {
+    $text = $title === null ? '' : trim(seo_text($title));
+    $untitled = ($text === '' || strcasecmp($text, 'Untitled') === 0 || preg_match('/^\d+$/', $text));
+    if (!$untitled) {
+        return $text;
+    }
+    $year = '';
+    if (!empty($date) && preg_match('/^(\d{4})/', (string)$date, $m) && $m[1] !== '0000') {
+        $year = $m[1];
+    }
+    return $year === '' ? 'Untitled' : 'Untitled (' . $year . ')';
+}
+// Full category path for a work's browser title. Older works are stored under
+// /vessels and /vessels/pottery, which now sit under Ceramics, so add it.
+function seo_work_catalog_crumbs($url, $catalog_title) {
+    $crumbs = seo_catalog_title($catalog_title);
+    $path = '/' . trim((string)$url, '/');
+    if (($path === '/vessels' || strpos($path, '/vessels/') === 0) && stripos($crumbs, 'Ceramics') === false) {
+        $crumbs = ($crumbs === '' ? '' : $crumbs . ' – ') . 'Ceramics';
+    }
+    return $crumbs;
+}
