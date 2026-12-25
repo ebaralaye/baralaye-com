@@ -227,7 +227,7 @@ same old values.
       `/social`, `/contact`, `/news`.
 - [ ] Several detail pages load (for example `/art/220`) and show the right medium
       and sale status.
-- [ ] Retired pages return 404: `/progress`, `/vessels/ceramics`, `/paintings`.
+- [ ] Retired pages return 404: `/progress`, `/paintings`.
 - [ ] `/sitemap.xml` loads, uses `https`, and lists no retired pages.
 - [ ] `http://` and `www` requests reach `https://baralaye.com` in one 301
       hop, and trailing slashes 301 to the version without one.

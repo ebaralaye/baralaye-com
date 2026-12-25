@@ -7133,15 +7133,19 @@ ul.social-btns .btn-s.purchase {
   position: relative;
   z-index: 0;
 }
-.page-body.home .home-intro {
+.page-body.home .home-intro-wrap {
   position: absolute;
   z-index: 1;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  box-sizing: border-box;
   width: calc(100% - 32px);
   max-width: 540px;
+  text-align: center;
+}
+.page-body.home .home-intro {
+  position: relative;
+  box-sizing: border-box;
   padding: 32px 40px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.8);
@@ -7155,6 +7159,26 @@ ul.social-btns .btn-s.purchase {
 }
 .page-body.home .home-intro p {
   margin: 0;
+}
+.page-body.home .home-see-work {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  margin: 12px 0 0;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 140%;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.page-body.home .home-see-work a {
+  text-decoration: none;
+  border-bottom: 1px solid;
 }
 .page-body.home ul.bxslider {
   padding-left: 0;

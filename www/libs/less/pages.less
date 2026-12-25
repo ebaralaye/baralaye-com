@@ -22,15 +22,21 @@
       z-index: 0;
     }
 
-    .home-intro {
+    // Centers the intro box; the "See my work" link is placed just below it.
+    .home-intro-wrap {
       position: absolute;
       z-index: 1;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      box-sizing: border-box;
       width: calc(~"100% - 32px");
       max-width: 540px;
+      text-align: center;
+    }
+
+    .home-intro {
+      position: relative;
+      box-sizing: border-box;
       padding: 32px 40px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.8);
@@ -45,6 +51,29 @@
 
       p {
         margin: 0;
+      }
+    }
+
+    // "See my work" link, just below the floating intro box.
+    .home-see-work {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      margin: 12px 0 0;
+      padding: 6px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      line-height: 140%;
+      text-transform: uppercase;
+      white-space: nowrap;
+
+      a {
+        text-decoration: none;
+        border-bottom: @border-a-width solid;
       }
     }
 
