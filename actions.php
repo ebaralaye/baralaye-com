@@ -413,7 +413,12 @@ function action_news($path){
         if ($post) {
             $response['title'] = seo_text($post['title']) . ' | Ebitenyefa Baralaye';
             $response['meta_desc'] = seo_description(!empty($post['content_blurb']) ? $post['content_blurb'] : $post['content']);
-            if (!empty($post['image']) && strpos($post['image'], '/') === 0 && strpos($post['image'], '//') !== 0) $response['og_image'] = $post['image'];
+            if (!empty($post['image']) && strpos($post['image'], '/') === 0 && strpos($post['image'], '//') !== 0) {
+              $response['og_image'] = $post['image'];
+              // The post's own share image: use its alt text, or the post title if it has none.
+              $post_image_alt = !empty($post['image_alt']) ? seo_text($post['image_alt']) : '';
+              $response['og_image_alt'] = $post_image_alt !== '' ? $post_image_alt : seo_text($post['title']);
+            }
             return render("news/detail", array('post' => $post, 'posts' => $posts));
         }
       }
