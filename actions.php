@@ -47,7 +47,7 @@ function action_home($path){
 function action_page($path){
     global $response;
     $file = preg_replace('/[^a-z]/', '', $path);
-    $response['title'] .= " - ".ucwords($file);
+    $response['title'] = ucwords($file);
     return file_get_contents("pages/{$file}.htm");
 }
 
@@ -58,8 +58,8 @@ function action_pages($path){
   global $response;
   global $dbh;
   $page_title = preg_replace('/[^a-z]/', '', $path);
-  // Commissions uses a bare browser title (no name); other pages append theirs.
-  $response['title'] = ($page_title === 'commissions') ? ucwords($page_title) : $response['title']." - ".ucwords($page_title);
+  // Static pages use a bare browser title (no name).
+  $response['title'] = ucwords($page_title);
   $sql = 'SELECT * FROM pages WHERE name = ?';
   $sth = $dbh -> prepare($sql);
   $sth -> execute(array($page_title));
@@ -80,7 +80,7 @@ function action_pages($path){
 function action_index($path){
     global $response;
     $file = preg_replace('/[^a-z]/', '', $path);
-    $response['title'] .= " - ".ucwords($file);
+    $response['title'] = ucwords($file);
     return file_get_contents("pages/{$file}/index.htm");
 }
 
@@ -132,11 +132,27 @@ function action_catalog($path){
     // Set product title to system name if title is null (untitled)
     $product['title_type'] = null;
     $product['catalog'] = $catalog;
+    $original_title = $product['title'];
     if ($product['title'] == null) {
       $product['title'] = mb_strtoupper($product['id']);
       $product['title_type'] = 'untitled';
     }
-    $response['title'] .= " - "."&quot;".$product['title']."&quot;";
+    if ($catalog === 'exhibitions') {
+      $response['title'] = seo_page_title(array($product['title'], 'Exhibitions'), true);
+    } else {
+      // Parent categories come from the work's own catalog url (e.g. /ceramics/vessels),
+      // using the catalog label so /design/table reads "Tables".
+      $work_catalog_title = seo_catalog_title_from_url($product['url']);
+      $sth_wc = $dbh -> prepare('SELECT title FROM portfolio_catalogs WHERE url = ?');
+      $sth_wc -> execute(array($product['url']));
+      $work_catalog = $sth_wc -> fetch();
+      if ($work_catalog && !empty($work_catalog['title'])) {
+        $work_catalog_title = $work_catalog['title'];
+      }
+      $crumbs = seo_work_catalog_crumbs($product['url'], $work_catalog_title);
+      $work_title_label = seo_work_title_label($original_title, isset($product['date']) ? $product['date'] : null);
+      $response['title'] = seo_page_title($crumbs === '' ? array($work_title_label) : array($work_title_label, $crumbs), true);
+    }
     $response['canonical_path'] = seo_work_path($product);
     if ($catalog === 'portfolio') {
       $response['json_ld'] = seo_artwork_schema($product);
@@ -181,7 +197,7 @@ function action_catalog($path){
     if ($catalog) {
       $catalog_tags = explode(',', (isset($catalog['tags']) ? $catalog['tags'] : ''));
       $products = array();
-      $response['title'] .= " - ".$catalog['title'];
+      $response['title'] = seo_catalog_title($catalog['title']);
       $response['meta_desc'] = !empty($catalog['description']) ? seo_description($catalog['description']) : 'Explore ' . seo_text($catalog['title']) . ' by Ebitenyefa Baralaye, with artwork images and details.';
 
       try {
@@ -253,7 +269,7 @@ function action_catalog($path){
 function action_cv() {
   global $dbh;
   global $response;
-  $response['title'] .= ' - CV';
+  $response['title'] = 'CV';
   $sql = 'SELECT * FROM cv WHERE status >= 1 ORDER BY period_year DESC, period_from DESC, id ASC';
   $cv_items = $dbh->query($sql)->fetchAll(PDO::FETCH_ASSOC);
   $tags = array(
@@ -363,13 +379,14 @@ function action_progress(){
 function action_news($path){
   global $dbh;
   global $response;
-  $response['title'] .= ' - News';
+  $response['title'] = 'News';
   $path = substr($path, 6); // Truncated path after "/news/" uri string
   $list_num = 7;
   $posts = array();
 
     try {
       if($path == "archive"){ // news/archive page logic
+        $response['title'] = 'News Archive';
         $sql = 'SELECT * FROM news WHERE status>0 ORDER BY published_date DESC LIMIT '.$list_num.', 1000';
         $rows = $dbh -> query($sql);
 
@@ -421,7 +438,7 @@ function action_news($path){
  */
 function action_social(){
   global $response;
-  $response['title'] .= ' - Social';
+  $response['title'] = 'Social';
   return render('social');
 }
 
@@ -437,7 +454,7 @@ function action_contact(){
   );
   $form_errors = array();
   global $response;
-  $response['title'] .= ' - Contact';
+  $response['title'] = 'Contact';
 
   if (! empty($_POST)) {
     $values = $_POST;
