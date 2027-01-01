@@ -1,0 +1,618 @@
+[
+  {
+    "file": "benin-city_2026_1.jpg",
+    "caption": "A doormat reading \"WELCOME BACK HOME\" at Benin Airport (BNI), the airport serving Benin City, on arrival on August 10.",
+    "date": "2026-08-10T14:32:43+01:00",
+    "location": "Benin Airport (BNI)",
+    "original_filename": "IMG_8168.jpeg",
+    "photos_filename": "IMG_8168.HEIC"
+  },
+  {
+    "file": "benin-city_2026_2.jpg",
+    "caption": "Ebitenyefa Baralaye with [name] and [name] at Benin Airport (BNI) shortly after arrival.",
+    "date": "2026-08-10T14:54:33+01:00",
+    "location": "Benin Airport (BNI)",
+    "original_filename": "IMG_8169.jpeg",
+    "photos_filename": "IMG_8169.HEIC"
+  },
+  {
+    "file": "benin-city_2026_3.jpg",
+    "caption": "Market stalls selling fruit, vegetables, and other goods under umbrellas on Chief Osuan Avenue, Benin City, on the first afternoon.",
+    "date": "2026-08-10T16:23:28+01:00",
+    "location": "Chief Osuan Avenue, Benin City",
+    "original_filename": "IMG_8198.jpeg",
+    "photos_filename": "IMG_8198.HEIC"
+  },
+  {
+    "file": "benin-city_2026_4.jpg",
+    "caption": "A meal of stew and a white starch on Chief Osuan Avenue, Benin City, on the first afternoon.",
+    "date": "2026-08-10T16:32:02+01:00",
+    "location": "Chief Osuan Avenue, Benin City",
+    "original_filename": "IMG_8202.jpeg",
+    "photos_filename": "IMG_8202.HEIC"
+  },
+  {
+    "file": "benin-city_2026_5.jpg",
+    "caption": "Traffic, including cars and red-and-yellow tricycles, on Sakponba Road, Benin City.",
+    "date": "2026-08-10T17:23:31+01:00",
+    "location": "Sakponba Road, Benin City",
+    "original_filename": "IMG_8213.jpeg",
+    "photos_filename": "IMG_8213.HEIC"
+  },
+  {
+    "file": "benin-city_2026_6.jpg",
+    "caption": "The red arched gateway on Sakponba Road at the entrance to Igun Street, home of the Guild of Benin Bronze Casters, who still cast brass and bronze on the street.",
+    "date": "2026-08-10T17:23:57+01:00",
+    "location": "Sakponba Road, entrance to Igun Street, Benin City",
+    "original_filename": "IMG_8217.jpeg",
+    "photos_filename": "IMG_8217.HEIC"
+  },
+  {
+    "file": "benin-city_2026_7.jpg",
+    "caption": "Bronze figures and heads displayed outside a workshop on Igun Street, where the Guild of Benin Bronze Casters works.",
+    "date": "2026-08-10T17:25:42+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8226.jpeg",
+    "photos_filename": "IMG_8226.HEIC"
+  },
+  {
+    "file": "benin-city_2026_8.jpg",
+    "caption": "Shelves of bronze and carved figures inside a shop on Igun Street, where the Guild of Benin Bronze Casters works.",
+    "date": "2026-08-10T17:26:35+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8231.jpeg",
+    "photos_filename": "IMG_8231.HEIC"
+  },
+  {
+    "file": "benin-city_2026_9.jpg",
+    "caption": "[name] standing beside a bronze mask and figures in a workshop on Igun Street.",
+    "date": "2026-08-10T17:28:11+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8236.jpeg",
+    "photos_filename": "IMG_8236.HEIC"
+  },
+  {
+    "file": "benin-city_2026_10.jpg",
+    "caption": "Bronze busts and animal figures arranged on steps outside a workshop on Igun Street.",
+    "date": "2026-08-10T17:28:44+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8238.jpeg",
+    "photos_filename": "IMG_8238.HEIC"
+  },
+  {
+    "file": "benin-city_2026_11.jpg",
+    "caption": "[name] among bronze figures and framed works at a workshop on Igun Street, the street of the Benin bronze casters.",
+    "date": "2026-08-10T17:32:13+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8247.jpeg",
+    "photos_filename": "IMG_8247.HEIC"
+  },
+  {
+    "file": "benin-city_2026_12.jpg",
+    "caption": "A brass mask with a beaded collar and a radiating border of small figures, in a workshop on Igun Street.",
+    "date": "2026-08-10T17:42:50+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8259.jpeg",
+    "photos_filename": "IMG_8259.HEIC"
+  },
+  {
+    "file": "benin-city_2026_13.jpg",
+    "caption": "Bronze figures, including an elephant and a horse, displayed outside a shop on Igun Street.",
+    "date": "2026-08-10T17:51:15+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8272.jpeg",
+    "photos_filename": "IMG_8272.HEIC"
+  },
+  {
+    "file": "benin-city_2026_14.jpg",
+    "caption": "A close group of bronze figures and heads in a workshop on Igun Street.",
+    "date": "2026-08-10T17:51:52+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8273.jpeg",
+    "photos_filename": "IMG_8273.HEIC"
+  },
+  {
+    "file": "benin-city_2026_15.jpg",
+    "caption": "A tall carved figure with a pointed headdress, surrounded by masks and smaller sculptures in a yellow-walled room on Igun Street.",
+    "date": "2026-08-10T17:55:54+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8285.jpeg",
+    "photos_filename": "IMG_8285.HEIC"
+  },
+  {
+    "file": "benin-city_2026_16.jpg",
+    "caption": "[name] in a red patterned outfit standing on the steps of a gallery on Igun Street, with bronze figures around him.",
+    "date": "2026-08-10T18:08:10+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8303.jpeg",
+    "photos_filename": "IMG_8303.HEIC"
+  },
+  {
+    "file": "benin-city_2026_17.jpg",
+    "caption": "A multi-story building and a parked van on Igun Street, Benin City.",
+    "date": "2026-08-10T18:13:26+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8314.jpeg",
+    "photos_filename": "IMG_8314.HEIC"
+  },
+  {
+    "file": "benin-city_2026_18.jpg",
+    "caption": "Two bronze standing figures outside the African Art Gallery on Igun Street.",
+    "date": "2026-08-10T18:16:38+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8320.jpeg",
+    "photos_filename": "IMG_8320.HEIC"
+  },
+  {
+    "file": "benin-city_2026_19.jpg",
+    "caption": "A smoky outdoor work area with sand and debris beside the street on Igun Street.",
+    "date": "2026-08-10T18:23:18+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8338.jpeg",
+    "photos_filename": "IMG_8338.HEIC"
+  },
+  {
+    "file": "benin-city_2026_20.jpg",
+    "caption": "[name] in a white tank top working at a tree-stump bench in a workshop on Igun Street.",
+    "date": "2026-08-10T18:31:39+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8352.jpeg",
+    "photos_filename": "IMG_8352.JPG"
+  },
+  {
+    "file": "benin-city_2026_21.jpg",
+    "caption": "[name] tending an open fire outside a workshop on Igun Street, where the bronze casters work.",
+    "date": "2026-08-10T18:32:44+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8361.jpeg",
+    "photos_filename": "IMG_8361.JPG"
+  },
+  {
+    "file": "benin-city_2026_22.jpg",
+    "caption": "An outdoor fire with tools on the ground, and people standing beside it, on Igun Street.",
+    "date": "2026-08-10T18:33:52+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8364.jpeg",
+    "photos_filename": "IMG_8364.HEIC"
+  },
+  {
+    "file": "benin-city_2026_23.jpg",
+    "caption": "[name], a caster in a white tank top, seated at a tree-stump workbench in a workshop on Igun Street.",
+    "date": "2026-08-10T18:34:22+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8365.jpeg",
+    "photos_filename": "IMG_8365.JPG"
+  },
+  {
+    "file": "benin-city_2026_24.jpg",
+    "caption": "A yellow and red minibus on Airport Road, Benin City.",
+    "date": "2026-08-11T13:08:26+01:00",
+    "location": "Airport Road, Benin City",
+    "original_filename": "IMG_8412.jpeg",
+    "photos_filename": "IMG_8412.HEIC"
+  },
+  {
+    "file": "benin-city_2026_25.jpg",
+    "caption": "Carved dark busts and a small light-colored head displayed on a ledge in a shop on Igun Street.",
+    "date": "2026-08-11T13:18:42+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8414.jpeg",
+    "photos_filename": "IMG_8414.HEIC"
+  },
+  {
+    "file": "benin-city_2026_26.jpg",
+    "caption": "[name] holding up long patterned blades in a shop filled with sculptures, on Sakponba Road, Benin City.",
+    "date": "2026-08-11T13:28:16+01:00",
+    "location": "Sakponba Road, Benin City",
+    "original_filename": "IMG_8426.jpeg",
+    "photos_filename": "IMG_8426.HEIC"
+  },
+  {
+    "file": "benin-city_2026_27.jpg",
+    "caption": "A large carved wooden figure held up among bronze sculptures in a yellow-walled shop on Igun Street.",
+    "date": "2026-08-11T13:32:49+01:00",
+    "location": "Igun Street, Benin City",
+    "original_filename": "IMG_8430.jpeg",
+    "photos_filename": "IMG_8430.HEIC"
+  },
+  {
+    "file": "benin-city_2026_28.jpg",
+    "caption": "[name] working on a large wooden piece in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:13:31+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8457.jpeg",
+    "photos_filename": "IMG_8457.HEIC"
+  },
+  {
+    "file": "benin-city_2026_29.jpg",
+    "caption": "Logs, stumps, and a blue umbrella in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:14:37+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8464.jpeg",
+    "photos_filename": "IMG_8464.HEIC"
+  },
+  {
+    "file": "benin-city_2026_30.jpg",
+    "caption": "A freshly cut orange wooden animal form in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:15:01+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8467.jpeg",
+    "photos_filename": "IMG_8467.HEIC"
+  },
+  {
+    "file": "benin-city_2026_31.jpg",
+    "caption": "A path through a carving yard, with carved figures, a basin, and wood, in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:15:11+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8468.jpeg",
+    "photos_filename": "IMG_8468.HEIC"
+  },
+  {
+    "file": "benin-city_2026_32.jpg",
+    "caption": "A carving yard with a corrugated-roof shed and carved pieces in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:16:13+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8475.jpeg",
+    "photos_filename": "IMG_8475.HEIC"
+  },
+  {
+    "file": "benin-city_2026_33.jpg",
+    "caption": "Carved figures in a yard under palm trees in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:18:16+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8486.jpeg",
+    "photos_filename": "IMG_8486.HEIC"
+  },
+  {
+    "file": "benin-city_2026_34.jpg",
+    "caption": "Wooden sculptures, some covered, in a carving yard with palm trees in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:25:21+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8506.jpeg",
+    "photos_filename": "IMG_8506.HEIC"
+  },
+  {
+    "file": "benin-city_2026_35.jpg",
+    "caption": "Pale carved figures and wooden pieces in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:27:43+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8522.jpeg",
+    "photos_filename": "IMG_8522.HEIC"
+  },
+  {
+    "file": "benin-city_2026_36.jpg",
+    "caption": "[name] working on pale wooden carvings in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:27:52+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8524.jpeg",
+    "photos_filename": "IMG_8524.HEIC"
+  },
+  {
+    "file": "benin-city_2026_37.jpg",
+    "caption": "A pot over a smoky fire beside stacked firewood in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:32:42+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8534.jpeg",
+    "photos_filename": "IMG_8534.HEIC"
+  },
+  {
+    "file": "benin-city_2026_38.jpg",
+    "caption": "A large horse sculpture and a group of workers in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T14:45:39+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8544.jpeg",
+    "photos_filename": "IMG_8544.HEIC"
+  },
+  {
+    "file": "benin-city_2026_39.jpg",
+    "caption": "People gathered in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T15:31:48+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8558.jpeg",
+    "photos_filename": "IMG_8558.HEIC"
+  },
+  {
+    "file": "benin-city_2026_40.jpg",
+    "caption": "Cracked red earth in a carving yard in Ikpoba-Okha, Benin City. [confirm location: workshop name]",
+    "date": "2026-08-11T15:32:56+01:00",
+    "location": "Ikpoba-Okha, Benin City",
+    "original_filename": "IMG_8569.jpeg",
+    "photos_filename": "IMG_8569.HEIC"
+  },
+  {
+    "file": "benin-city_2026_41.jpg",
+    "caption": "The National Museum, Benin City, on King's Square (Ring Road). Opened in 1973, it holds Benin court art, including bronze, terracotta, and cast-iron works.",
+    "date": "2026-08-11T15:46:17+01:00",
+    "location": "National Museum, Benin City",
+    "original_filename": "IMG_8573.jpeg",
+    "photos_filename": "IMG_8573.HEIC"
+  },
+  {
+    "file": "benin-city_2026_42.jpg",
+    "caption": "The sign for the Ekehuan Campus of the University of Benin, listing the departments housed there, including Fine and Applied Arts.",
+    "date": "2026-08-11T16:02:20+01:00",
+    "location": "University of Benin, Ekehuan Campus, Benin City",
+    "original_filename": "IMG_8588.jpeg",
+    "photos_filename": "IMG_8588.HEIC"
+  },
+  {
+    "file": "benin-city_2026_43.jpg",
+    "caption": "Outdoor sculptures on the grounds of the University of Benin, Benin City.",
+    "date": "2026-08-11T16:06:07+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8600.jpeg",
+    "photos_filename": "IMG_8600.HEIC"
+  },
+  {
+    "file": "benin-city_2026_44.jpg",
+    "caption": "A dark sculpture of a standing woman on a pedestal in front of a building at the University of Benin, Benin City.",
+    "date": "2026-08-11T16:28:55+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8608.jpeg",
+    "photos_filename": "IMG_8608.HEIC"
+  },
+  {
+    "file": "benin-city_2026_45.jpg",
+    "caption": "An evening meal of soups, stews, and starch on Edebiri Street, Benin City.",
+    "date": "2026-08-11T17:00:06+01:00",
+    "location": "Edebiri Street, Benin City",
+    "original_filename": "IMG_8638.jpeg",
+    "photos_filename": "IMG_8638.HEIC"
+  },
+  {
+    "file": "benin-city_2026_46.jpg",
+    "caption": "The Greyfield Hotel on Irhirhi Road, Benin City.",
+    "date": "2026-08-11T17:32:10+01:00",
+    "location": "Irhirhi Road, Benin City",
+    "original_filename": "IMG_8639.jpeg",
+    "photos_filename": "IMG_8639.HEIC"
+  },
+  {
+    "file": "benin-city_2026_47.jpg",
+    "caption": "A path through an outdoor sculpture yard at the University of Benin, Benin City, on August 12.",
+    "date": "2026-08-12T12:36:50+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8643.jpeg",
+    "photos_filename": "IMG_8643.HEIC"
+  },
+  {
+    "file": "benin-city_2026_48.jpg",
+    "caption": "An art class at the University of Benin, with [names] working at tables in a studio.",
+    "date": "2026-08-12T12:41:02+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8645.jpeg",
+    "photos_filename": "IMG_8645.HEIC"
+  },
+  {
+    "file": "benin-city_2026_49.jpg",
+    "caption": "An art class at the University of Benin, where [names] are working at easels in a studio with a large painting on the far wall.",
+    "date": "2026-08-12T12:41:09+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8646.jpeg",
+    "photos_filename": "IMG_8646.HEIC"
+  },
+  {
+    "file": "benin-city_2026_50.jpg",
+    "caption": "Terracotta pots and pierced clay vessels. [confirm location: likely a studio at the University of Benin]",
+    "date": "2026-08-12T12:45:16+01:00",
+    "location": "[confirm location: likely University of Benin, Benin City]",
+    "original_filename": "IMG_8652.jpeg",
+    "photos_filename": "IMG_8652.HEIC"
+  },
+  {
+    "file": "benin-city_2026_51.jpg",
+    "caption": "[names] in a sculpture studio with figures and worktables at the University of Benin, Benin City.",
+    "date": "2026-08-12T12:48:37+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8658.jpeg",
+    "photos_filename": "IMG_8658.HEIC"
+  },
+  {
+    "file": "benin-city_2026_52.jpg",
+    "caption": "A worktable with plates and clay forms in a studio at the University of Benin, Benin City.",
+    "date": "2026-08-12T12:49:11+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8660.jpeg",
+    "photos_filename": "IMG_8660.HEIC"
+  },
+  {
+    "file": "benin-city_2026_53.jpg",
+    "caption": "Sculpted busts on a studio table on Agboma Street, Benin City. [confirm location: likely a studio at the University of Benin]",
+    "date": "2026-08-12T12:51:50+01:00",
+    "location": "Agboma Street, Benin City",
+    "original_filename": "IMG_8664.jpeg",
+    "photos_filename": "IMG_8664.HEIC"
+  },
+  {
+    "file": "benin-city_2026_54.jpg",
+    "caption": "A clay figure with an open mouth in a studio at the Department of Fine and Applied Arts, University of Benin.",
+    "date": "2026-08-12T12:52:30+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8668.jpeg",
+    "photos_filename": "IMG_8668.HEIC"
+  },
+  {
+    "file": "benin-city_2026_55.jpg",
+    "caption": "A dark abstract metal sculpture on a round pedestal at the University of Benin, Benin City.",
+    "date": "2026-08-12T12:55:04+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8670.jpeg",
+    "photos_filename": "IMG_8670.HEIC"
+  },
+  {
+    "file": "benin-city_2026_56.jpg",
+    "caption": "[name] seated beside a large figurative painting in a painting studio on Agboma Street, Benin City. [confirm location: likely a studio at the University of Benin]",
+    "date": "2026-08-12T13:03:08+01:00",
+    "location": "Agboma Street, Benin City",
+    "original_filename": "IMG_8676.jpeg",
+    "photos_filename": "IMG_8676.HEIC"
+  },
+  {
+    "file": "benin-city_2026_57.jpg",
+    "caption": "A covered open workshop with worktables and [names] at the University of Benin, Benin City.",
+    "date": "2026-08-12T13:10:18+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8687.jpeg",
+    "photos_filename": "IMG_8687.HEIC"
+  },
+  {
+    "file": "benin-city_2026_58.jpg",
+    "caption": "A pale animal sculpture in a workshop with white shavings at the University of Benin, Benin City.",
+    "date": "2026-08-12T13:10:50+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8688.jpeg",
+    "photos_filename": "IMG_8688.HEIC"
+  },
+  {
+    "file": "benin-city_2026_59.jpg",
+    "caption": "A tall sculpture with a dark angular top, with [name] working behind it, at the University of Benin, Benin City.",
+    "date": "2026-08-12T13:13:24+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8695.jpeg",
+    "photos_filename": "IMG_8695.HEIC"
+  },
+  {
+    "file": "benin-city_2026_60.jpg",
+    "caption": "The entrance to the Department of Fine and Applied Arts, University of Benin, Ekehuan Campus, Benin City.",
+    "date": "2026-08-12T13:19:38+01:00",
+    "location": "University of Benin, Ekehuan Campus, Benin City",
+    "original_filename": "IMG_8698.jpeg",
+    "photos_filename": "IMG_8698.HEIC"
+  },
+  {
+    "file": "benin-city_2026_61.jpg",
+    "caption": "A large clay animal sculpture on a workshop table. [confirm location: likely the University of Benin]",
+    "date": "2026-08-12T13:26:06+01:00",
+    "location": "[confirm location: likely University of Benin, Benin City]",
+    "original_filename": "IMG_8703.jpeg",
+    "photos_filename": "IMG_8703.HEIC"
+  },
+  {
+    "file": "benin-city_2026_62.jpg",
+    "caption": "[name] in front of a large animal sculpture on the grounds of the University of Benin.",
+    "date": "2026-08-12T13:49:50+01:00",
+    "location": "University of Benin, Benin City",
+    "original_filename": "IMG_8717.jpeg",
+    "photos_filename": "IMG_8717.HEIC"
+  },
+  {
+    "file": "benin-city_2026_63.jpg",
+    "caption": "A bronze commemorative head with a tall beaded headdress in a display case at the National Museum, Benin City, which holds a large collection of Benin court art.",
+    "date": "2026-08-12T14:46:23+01:00",
+    "location": "National Museum, Benin City",
+    "original_filename": "IMG_8741.jpeg",
+    "photos_filename": "IMG_8741.HEIC"
+  },
+  {
+    "file": "benin-city_2026_64.jpg",
+    "caption": "A bronze rooster in a display case. [confirm location: likely the National Museum, Benin City]",
+    "date": "2026-08-12T14:50:43+01:00",
+    "location": "[confirm location: likely National Museum, Benin City]",
+    "original_filename": "IMG_8751.jpeg",
+    "photos_filename": "IMG_8751.HEIC"
+  },
+  {
+    "file": "benin-city_2026_65.jpg",
+    "caption": "A bronze relief plaque of a standing figure and smaller attendants at the National Museum, Benin City.",
+    "date": "2026-08-12T15:02:51+01:00",
+    "location": "National Museum, Benin City",
+    "original_filename": "IMG_8786.jpeg",
+    "photos_filename": "IMG_8786.HEIC"
+  },
+  {
+    "file": "benin-city_2026_66.jpg",
+    "caption": "A woven patterned shield in a display case at the National Museum, Benin City.",
+    "date": "2026-08-12T15:24:37+01:00",
+    "location": "National Museum, Benin City",
+    "original_filename": "IMG_8843.jpeg",
+    "photos_filename": "IMG_8843.HEIC"
+  },
+  {
+    "file": "benin-city_2026_67.jpg",
+    "caption": "A carved wooden chest in a display case at the National Museum, Benin City.",
+    "date": "2026-08-12T15:29:19+01:00",
+    "location": "National Museum, Benin City",
+    "original_filename": "IMG_8861.jpeg",
+    "photos_filename": "IMG_8861.HEIC"
+  },
+  {
+    "file": "benin-city_2026_68.jpg",
+    "caption": "[name] and [name] beside a car on First East Circular, Benin City, on the evening of August 12.",
+    "date": "2026-08-12T17:45:05+01:00",
+    "location": "First East Circular, Benin City",
+    "original_filename": "IMG_8909.jpeg",
+    "photos_filename": "IMG_8909.HEIC"
+  },
+  {
+    "file": "benin-city_2026_69.jpg",
+    "caption": "A bronze head with a patterned cap in a display case near King's Square, Benin City. [confirm location: likely the National Museum, Benin City]",
+    "date": "2026-08-13T14:53:45+01:00",
+    "location": "King's Square, Benin City",
+    "original_filename": "IMG_8925.jpeg",
+    "photos_filename": "IMG_8925.HEIC"
+  },
+  {
+    "file": "benin-city_2026_70.jpg",
+    "caption": "A relief plaque of three large standing figures and smaller attendants in a gallery near King's Square, Benin City. The museum label says the object was removed in 1897 and repatriated from Germany in 2022. [confirm location: likely the National Museum, Benin City]",
+    "date": "2026-08-13T14:58:50+01:00",
+    "location": "Near King's Square, Benin City",
+    "original_filename": "IMG_8934.jpeg",
+    "photos_filename": "IMG_8934.HEIC"
+  },
+  {
+    "file": "benin-city_2026_71.jpg",
+    "caption": "An elevated view of traffic and roadside stalls on the Benin–Sagamu Expressway in Egor, Benin City.",
+    "date": "2026-08-13T17:15:47+01:00",
+    "location": "Benin–Sagamu Expressway, Egor, Benin City",
+    "original_filename": "IMG_9035.jpeg",
+    "photos_filename": "IMG_9035.HEIC"
+  },
+  {
+    "file": "benin-city_2026_72.jpg",
+    "caption": "Heavy traffic on the Benin–Sagamu Expressway in Egor, Benin City.",
+    "date": "2026-08-13T17:16:22+01:00",
+    "location": "Benin–Sagamu Expressway, Egor, Benin City",
+    "original_filename": "IMG_9042.jpeg",
+    "photos_filename": "IMG_9042.HEIC"
+  },
+  {
+    "file": "benin-city_2026_73.jpg",
+    "caption": "A gate with the University of Benin emblem and the motto \"Knowledge for Service,\" in Egor, Benin City.",
+    "date": "2026-08-13T17:19:21+01:00",
+    "location": "Egor, Benin City",
+    "original_filename": "IMG_9048.jpeg",
+    "photos_filename": "IMG_9048.HEIC"
+  },
+  {
+    "file": "benin-city_2026_74.jpg",
+    "caption": "Ebitenyefa Baralaye with [names] on a wet road in Egor, Benin City, on the evening of August 13. [confirm location: specific venue]",
+    "date": "2026-08-13T17:32:08+01:00",
+    "location": "Egor, Benin City",
+    "original_filename": "IMG_9063.jpeg",
+    "photos_filename": "IMG_9063.HEIC"
+  },
+  {
+    "file": "benin-city_2026_75.jpg",
+    "caption": "Heavy traffic on the Benin–Sagamu Expressway in Egor, Benin City. The expressway connects Benin City with Ore and Sagamu to the west.",
+    "date": "2026-08-13T17:58:38+01:00",
+    "location": "Benin–Sagamu Expressway, Egor, Benin City",
+    "original_filename": "IMG_9071.jpeg",
+    "photos_filename": "IMG_9071.HEIC"
+  },
+  {
+    "file": "benin-city_2026_76.jpg",
+    "caption": "Ebitenyefa Baralaye with [name], [name], and [name] on Igbinosa Street, Benin City, on the evening of August 13.",
+    "date": "2026-08-13T20:23:23+01:00",
+    "location": "Igbinosa Street, Benin City",
+    "original_filename": "IMG_9075.jpeg",
+    "photos_filename": "IMG_9075.HEIC"
+  },
+  {
+    "file": "benin-city_2026_77.jpg",
+    "caption": "The departure hall at Benin Airport (BNI) on the morning of August 14, at the end of the trip.",
+    "date": "2026-08-14T07:25:44+01:00",
+    "location": "Benin Airport (BNI)",
+    "original_filename": "IMG_9080.jpeg",
+    "photos_filename": "IMG_9080.HEIC"
+  }
+]

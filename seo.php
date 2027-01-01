@@ -177,7 +177,7 @@ function seo_catalog_title($title) {
     for ($i = 0; $i < count($parts); $i++) {
         $normalized[] = seo_normalize_title_part($parts[$i]);
     }
-    return implode(' – ', array_reverse($normalized));
+    return implode(' / ', array_reverse($normalized));
 }
 function seo_catalog_title_from_url($url) {
     $url = trim((string)$url, '/');
@@ -201,10 +201,10 @@ function seo_work_page_title($work_title, $catalog_title) {
     }
     $title = $work_title . ' – ' . $crumbs . $suffix;
     if (mb_strlen($title, 'UTF-8') > 60) {
-        $parts = explode(' – ', $crumbs);
+        $parts = explode(' / ', $crumbs);
         if (count($parts) > 1) {
             array_pop($parts);
-            $title = $work_title . ' – ' . implode(' – ', $parts) . $suffix;
+            $title = $work_title . ' – ' . implode(' / ', $parts) . $suffix;
         }
     }
     return $title;
@@ -220,7 +220,11 @@ function seo_page_title($parts, $with_name = false) {
             $clean[] = $part;
         }
     }
-    $title = implode(' – ', $clean);
+    if (count($clean) > 1) {
+        $title = $clean[0] . ' – ' . implode(' / ', array_slice($clean, 1));
+    } else {
+        $title = implode(' / ', $clean);
+    }
     if ($with_name) {
         $title = ($title === '' ? '' : $title . ' | ') . 'Ebitenyefa Baralaye';
     }
@@ -247,7 +251,7 @@ function seo_work_catalog_crumbs($url, $catalog_title) {
     $crumbs = seo_catalog_title($catalog_title);
     $path = '/' . trim((string)$url, '/');
     if (($path === '/vessels' || strpos($path, '/vessels/') === 0) && stripos($crumbs, 'Ceramics') === false) {
-        $crumbs = ($crumbs === '' ? '' : $crumbs . ' – ') . 'Ceramics';
+        $crumbs = ($crumbs === '' ? '' : $crumbs . ' / ') . 'Ceramics';
     }
     return $crumbs;
 }
