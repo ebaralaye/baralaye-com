@@ -9,8 +9,11 @@
     <!-- CSS: Plugins > Fancybox -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
 
+    <!-- CSS: Plugins > Swiper -->
+    <link rel="stylesheet" href="/libs/vendor/swiper/css/swiper-bundle.min.css?v=<?= is_file(dirname(__DIR__) . '/www/libs/vendor/swiper/css/swiper-bundle.min.css') ? filemtime(dirname(__DIR__) . '/www/libs/vendor/swiper/css/swiper-bundle.min.css') : '1' ?>" />
+
     <!-- CSS: Custom Styles -->
-    <link type="text/css" rel="stylesheet" media="all" href="/libs/css/index.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="/libs/css/index.css?v=<?= is_file(dirname(__DIR__) . '/www/libs/css/index.css') ? filemtime(dirname(__DIR__) . '/www/libs/css/index.css') : '1' ?>-headline" />
 
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
@@ -47,12 +50,15 @@
     <!-- JS: Plugins > Fancybox -->
     <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 
+    <!-- JS: Plugins > Swiper -->
+    <script src="/libs/vendor/swiper/js/swiper-bundle.min.js?v=<?= is_file(dirname(__DIR__) . '/www/libs/vendor/swiper/js/swiper-bundle.min.js') ? filemtime(dirname(__DIR__) . '/www/libs/vendor/swiper/js/swiper-bundle.min.js') : '1' ?>"></script>
+
     <!-- JS: Plugins > Bootstrap -->
     <script type="text/javascript" src="/libs/vendor/bootstrap/js/bootstrap.min.js"></script>
 
     <!-- JS: Custom Scripts -->
     <script type="text/javascript" src="/libs/js/baralaye.namespace.js"></script>
-    <script type="text/javascript" src="/libs/js/baralaye.plugins.js"></script>
+    <script type="text/javascript" src="/libs/js/baralaye.plugins.js?v=<?= is_file(dirname(__DIR__) . '/www/libs/js/baralaye.plugins.js') ? filemtime(dirname(__DIR__) . '/www/libs/js/baralaye.plugins.js') : '1' ?>-thumbs"></script>
     <script type="text/javascript" src="/libs/js/baralaye.template.js"></script>
     <script type="text/javascript" src="/libs/js/baralaye.catalog.js"></script>
     <script type="text/javascript" src="/libs/js/baralaye.pages.js"></script>

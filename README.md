@@ -373,6 +373,10 @@ The current Mac setup uses MAMP's installed server components directly. The
 `start-local.command` and `stop-local.command` files control this custom setup;
 they do not use MAMP PRO's Start/Stop buttons.
 
+When you run `start-local.command`, it asks for two passwords. The first is the
+local MySQL password. The second is your Mac login password, which Apache needs
+to use port 80.
+
 | Setting | Value |
 | --- | --- |
 | Website | `http://local.baralaye.com` |
@@ -633,6 +637,8 @@ Edit the site's styles in `www/libs/less/`; the bundled Bootstrap sources are in
 `www/libs/vendor/bootstrap/less/`. Both compile into `www/libs/css/index.css`
 through the build commands below.
 
+Swiper 14.6.0 is in `libs/vendor/swiper` for news albums and overlays.
+
 ## Build styles locally
 
 ```sh
@@ -830,3 +836,112 @@ VALUES (
 
 Do not add new columns for this. Nested paths such as `/design/seating`
 work because their first segment, `design`, is already in the list.
+
+## Post images (news and blog)
+
+This workflow prepares images for news and blog posts on baralaye.com. It is
+separate from the catalog image workflow for portfolio and exhibition images,
+which is documented in the Portfolio and Exhibitions READMEs in iCloud Drive
+(`Pictures/Studio/Portfolio/_readme/README.md`
+and `Pictures/Studio/Exhibitions/_readme/README.md`).
+
+Ebi is the editor: he chooses the images and puts them in the album's
+`source/` folder. Media Bot may help narrow the selection down if Ebi asks,
+but its main job is to write captions and resize the images for web publication.
+
+### Folder layout and naming
+
+Each post album goes in `www/images/post/<category>/<album>/`. Travel posts
+go under `travel/`, for example
+`www/images/post/travel/Nigeria_Benin-City_2026/`. Other posts go in an
+appropriate category subfolder.
+
+```text
+www/images/post/travel/Nigeria_Benin-City_2026/
+  source/
+  large/
+  medium/
+  small/
+  benin-city_2026_captions.json
+```
+
+- Never rename, re-encode, or otherwise alter the images in `source/`. They
+  keep their original filenames. The new names apply only to the resized copies
+  in the size folders.
+- Name the resized files `<slug>_<year>_<n>.jpg`, for example `benin-city_2026_1.jpg`,
+  `benin-city_2026_2.jpg`. Number from 1 in capture order, with no zero padding.
+- Use a lowercase `.jpg` extension. When a source is HEIC or PNG, write the
+  resized copies as sRGB JPEG and leave the source as it is.
+- Use the same filenames for the same image in every size folder.
+
+### Sizes
+
+`large/`, `medium/`, and `small/` are sibling folders of `source/`, made from copies
+of its images. Resize
+proportionally, preserving the aspect ratio, according to the image's **width**,
+not its longest side. This differs from the catalog images, which are sized by
+their longest side.
+
+- `large/`: up to 1200 px wide. The expanded image shown when the image is clicked.
+- `medium/`: up to 600 px wide. The image shown in the post; it can be scaled
+  down further for news listings.
+- `small/`: up to 300 px wide. Used for thumbnails, such as news listings.
+
+Never upscale: if an image is already narrower than the target, keep its
+original width. Auto-orient each image before measuring it, save in sRGB, and
+strip EXIF, including GPS data, from the published sizes.
+
+### Captions
+
+Save the captions in a sibling JSON file, `<slug>_<year>_captions.json`, for
+example `benin-city_2026_captions.json`. The file is an array with one entry
+per image, in numeric order. Each entry associates the caption with both names
+of the image:
+
+- `file`: the new filename, shared by the size folders.
+- `original_filename`: the image's filename in `source/`, which is never changed.
+- `caption`: the caption text.
+- `date`: the capture date and time in ISO 8601 format, with a UTC offset.
+- `location`: where the image was taken.
+
+```json
+[
+  {
+    "file": "benin-city_2026_1.jpg",
+    "original_filename": "IMG_8169.jpeg",
+    "caption": "With [name] and [name] at Benin Airport (BNI), the airport serving Benin City, shortly after arrival.",
+    "date": "2026-08-10T09:54:00+01:00",
+    "location": "Benin Airport (BNI), Benin City"
+  }
+]
+```
+
+Captions note the location and its significance, in a plain, specific tone.
+Base facts only on the photo's GPS data, visible signage, or identifiable
+landmarks. Don't guess: use `[name]` for people who are not identified and
+`[confirm location]` for uncertain locations, for Ebi to fill in.
+
+### The source folder
+
+`source/` is a working folder. Its images are not published, and Ebi may
+delete it after publishing to save space. The originals remain elsewhere,
+for example in an Apple Photos album, and `original_filename` in the
+captions JSON keeps the trail back to them. Keep the captions JSON when
+`source/` is removed, and don't commit or publish `source/`.
+
+### Steps
+
+1. Ebi puts the chosen images in
+   `www/images/post/<category>/<album>/source/`.
+2. Collect the original filenames, capture dates, and location data, reading
+   `source/` without changing it.
+3. Sort by capture date and assign each image a new name,
+   `<slug>_<year>_<n>.jpg`, from 1.
+4. Create `large/`, `medium/`, and `small/` from copies of the `source/` images, saved
+   under the new names. Leave every file in `source/` untouched.
+5. Write `<slug>_<year>_captions.json` and send Ebi the images and draft
+   captions for review.
+6. Committing, pushing, and publishing to the development or live site need
+   Ebi's go-ahead. Then follow [Website deployment](#website-deployment) and
+   [QA and deployment checklists](#qa-and-deployment-checklists), publishing
+   only the size folders and the captions JSON.

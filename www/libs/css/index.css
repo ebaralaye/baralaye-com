@@ -7444,6 +7444,24 @@ ul.social-btns .btn-s.purchase {
 .page-body.news .post .head {
   margin-bottom: 20px;
 }
+.page-body.news .post.detail > .image {
+  display: block;
+  float: none;
+  clear: both;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+.page-body.news .post.detail > .image > img {
+  display: block;
+  float: none;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin-left: 0;
+  margin-right: 0;
+}
 .page-body.news .post.detail ul.blocks {
   padding-left: 0;
   list-style: none;
@@ -7479,6 +7497,245 @@ ul.social-btns .btn-s.purchase {
     float: left;
     width: 50%;
   }
+}
+.page-body.news .post.detail .body > h3 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 36px 0 12px;
+}
+.page-body.news .post.detail .body > h3 + .post-split {
+  margin-top: 0;
+}
+.page-body.news .post.detail .body .post-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+@media (max-width: 599px) {
+  .page-body.news .post.detail .body .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.page-body.news .post.detail .body .post-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+.page-body.news .post.detail .body .post-grid a,
+.page-body.news .post.detail .body .post-grid a:hover,
+.page-body.news .post.detail .body .post-grid a:active,
+.page-body.news .post.detail .body .post-grid a:focus {
+  display: block;
+  border: 0;
+  text-decoration: none;
+}
+.page-body.news .post.detail .body .post-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+.page-body.news .post.detail .body .post-grid figcaption {
+  display: block;
+  margin-top: 6px;
+  color: #000000;
+  font-family: helvetica, verdana, arial;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.page-body.news .post.detail .body .post-album {
+  margin: 30px 0;
+  max-width: 100%;
+}
+.page-body.news .post.detail .body .post-album .swiper {
+  width: 100%;
+  padding-bottom: 36px;
+  --swiper-navigation-color: #606060;
+  --swiper-navigation-size: 24px;
+  --swiper-pagination-color: #606060;
+}
+.page-body.news .post.detail .body .post-album figure {
+  margin: 0;
+  text-align: center;
+}
+.page-body.news .post.detail .body .post-album a,
+.page-body.news .post.detail .body .post-album a:hover,
+.page-body.news .post.detail .body .post-album a:active,
+.page-body.news .post.detail .body .post-album a:focus {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 0;
+  text-align: center;
+  text-decoration: none;
+}
+.page-body.news .post.detail .body .post-album img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+  border: 0;
+  object-fit: contain;
+}
+.page-body.news .post.detail .body .post-album figcaption {
+  display: block;
+  margin-top: 6px;
+  color: #000000;
+  font-family: helvetica, verdana, arial;
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-align: center;
+}
+.page-body.news .post.detail .body .post-album .swiper-button-prev,
+.page-body.news .post.detail .body .post-album .swiper-button-next {
+  color: #606060;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 0;
+}
+.page-body.news .post.detail .body .post-album .swiper .swiper-pagination {
+  bottom: 12px;
+}
+.page-body.news .post.detail .body .post-album .swiper-pagination-bullet {
+  background-color: #606060;
+  opacity: 0.35;
+}
+.page-body.news .post.detail .body .post-album .swiper .swiper-pagination-bullet-active {
+  background-color: #606060;
+  opacity: 1;
+}
+.page-body.news .post.detail .body .post-grid.post-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.page-body.news .post.detail .body .post-grid.post-grid--3 figure.album-cover {
+  margin: 0;
+  max-width: none;
+}
+.page-body.news .post.detail .body .post-grid.post-grid--3 figure.album-cover img {
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@media (max-width: 599px) {
+  .page-body.news .post.detail .body .post-grid.post-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.page-body.news .post.detail .body .post-split {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin: 28px 0;
+}
+.page-body.news .post.detail .body .post-split.post-split--right {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+.page-body.news .post.detail .body .post-split.post-split--right .album-cover {
+  order: 2;
+}
+.page-body.news .post.detail .body .post-split .album-cover {
+  margin: 4px 0 0;
+  position: sticky;
+  top: 20px;
+  max-width: 100%;
+}
+.page-body.news .post.detail .body .post-split .post-split-text > p:first-child {
+  margin-top: 0;
+}
+@media (min-width: 700px) and (max-width: 1199px) {
+  .page-body.news .post.detail .body .post-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .page-body.news .post.detail .body .post-split.post-split--right {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+@media (max-width: 699px) {
+  .page-body.news .post.detail .body .post-split,
+  .page-body.news .post.detail .body .post-split.post-split--right {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .page-body.news .post.detail .body .post-split.post-split--right .album-cover {
+    order: 0;
+  }
+  .page-body.news .post.detail .body .post-split .album-cover {
+    position: static;
+    margin: 0 auto 8px;
+  }
+}
+.page-body.news .post.detail .body figure.album-cover {
+  display: block;
+  width: 100%;
+  max-width: 50%;
+  margin: 30px 0;
+  min-width: 0;
+}
+@media (max-width: 599px) {
+  .page-body.news .post.detail .body figure.album-cover {
+    max-width: 100%;
+  }
+}
+.page-body.news .post.detail .body figure.album-cover a,
+.page-body.news .post.detail .body figure.album-cover a:hover,
+.page-body.news .post.detail .body figure.album-cover a:active,
+.page-body.news .post.detail .body figure.album-cover a:focus {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.page-body.news .post.detail .body figure.album-cover a:focus-visible {
+  outline: 2px solid #1b2cb7;
+  outline-offset: 3px;
+}
+.page-body.news .post.detail .body figure.album-cover img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+.page-body.news .post.detail .body figure.album-cover figcaption {
+  display: block;
+  margin-top: 6px;
+  color: #000000;
+  font-family: helvetica, verdana, arial;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.page-body.news .post.detail .body figure.album-cover .album-cover-label {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 9px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-family: helvetica, verdana, arial;
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.page-body.news .post.detail .body figure.album-cover a:hover .album-cover-label,
+.page-body.news .post.detail .body figure.album-cover a:focus-visible .album-cover-label {
+  background-color: rgba(0, 0, 0, 0.82);
+}
+.page-body.news .post.detail .body .post-grid figure.album-cover {
+  max-width: 100%;
+  margin: 0;
 }
 .page-body.news .post .details,
 .page-body.news .post .more {
@@ -7588,6 +7845,225 @@ ul.social-btns .btn-s.purchase {
   border: 1px dashed #f9f9f9;
   border-width: 0 0 1px 1px;
   margin-bottom: 5px;
+}
+.album-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px 20px;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.98);
+  color: #f3f3f3;
+  font-family: helvetica, verdana, arial;
+  overscroll-behavior: contain;
+}
+.album-overlay:focus {
+  outline: none;
+}
+.album-overlay .album-overlay-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 11;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(243, 243, 243, 0.9);
+  color: #606060;
+  font-family: helvetica, verdana, arial;
+  font-size: 30px;
+  line-height: 42px;
+  cursor: pointer;
+}
+.album-overlay .album-overlay-close:hover {
+  background-color: #fff;
+  color: #000;
+}
+.album-overlay .album-overlay-content {
+  width: 100%;
+  max-width: 1400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 80px);
+  height: calc(100dvh - 80px);
+}
+.album-overlay .swiper {
+  width: 100%;
+  padding-bottom: 42px;
+  --swiper-navigation-color: #606060;
+  --swiper-navigation-size: 24px;
+  --swiper-pagination-color: #f3f3f3;
+}
+.album-overlay .swiper-slide {
+  align-self: center;
+}
+.album-overlay .album-overlay-main {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.album-overlay .album-overlay-main > .swiper-wrapper {
+  height: 100%;
+}
+.album-overlay .album-overlay-main > .swiper-wrapper > .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  height: 100%;
+}
+.album-overlay figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  text-align: center;
+}
+.album-overlay picture {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.album-overlay img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 235px);
+  max-height: calc(100dvh - 235px);
+  margin: 0 auto;
+  border: 0;
+  object-fit: contain;
+  user-select: none;
+}
+.album-overlay figcaption {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 900px;
+  max-height: 60px;
+  overflow-y: auto;
+  margin: 10px auto 0;
+  color: #f3f3f3;
+  font-family: helvetica, verdana, arial;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.album-overlay .swiper-button-prev,
+.album-overlay .swiper-button-next {
+  color: #606060;
+  background-color: rgba(243, 243, 243, 0.9);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 0;
+}
+.album-overlay .album-overlay-thumbs {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 1100px;
+  margin: 8px auto 0;
+  padding: 3px 0;
+  overflow: hidden;
+}
+.album-overlay .album-overlay-thumbs .swiper-slide {
+  width: 76px;
+  height: 76px;
+  align-self: center;
+}
+.album-overlay .album-overlay-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0;
+  box-sizing: border-box;
+  background-color: rgba(243, 243, 243, 0.08);
+  opacity: 0.55;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.album-overlay .album-overlay-thumb img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.album-overlay .album-overlay-thumb:hover {
+  opacity: 0.9;
+}
+.album-overlay .album-overlay-thumb:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.album-overlay .swiper-slide-thumb-active .album-overlay-thumb {
+  opacity: 1;
+  border-color: #f3f3f3;
+}
+.album-overlay .swiper .swiper-pagination {
+  bottom: 8px;
+  color: #f3f3f3;
+  font-size: 14px;
+  line-height: 20px;
+}
+.album-overlay button:focus-visible,
+.album-overlay [role="button"]:focus-visible,
+.album-overlay .swiper-button-prev:focus-visible,
+.album-overlay .swiper-button-next:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 599px) {
+  .album-overlay {
+    padding: 56px 8px 14px;
+  }
+  .album-overlay .album-overlay-close {
+    top: 8px;
+    right: 8px;
+  }
+  .album-overlay .album-overlay-content {
+    height: calc(100vh - 70px);
+    height: calc(100dvh - 70px);
+  }
+  .album-overlay .album-overlay-main {
+    padding-bottom: 34px;
+  }
+  .album-overlay .album-overlay-main img {
+    max-height: calc(100vh - 205px);
+    max-height: calc(100dvh - 205px);
+  }
+  .album-overlay .album-overlay-thumbs {
+    margin-top: 4px;
+  }
+  .album-overlay .album-overlay-thumbs .swiper-slide {
+    width: 48px;
+    height: 48px;
+  }
 }
 /**
  * Baralaye.com Catalog Styles
