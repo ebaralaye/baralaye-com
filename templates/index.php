@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="/libs/vendor/swiper/css/swiper-bundle.min.css?v=<?= is_file(dirname(__DIR__) . '/www/libs/vendor/swiper/css/swiper-bundle.min.css') ? filemtime(dirname(__DIR__) . '/www/libs/vendor/swiper/css/swiper-bundle.min.css') : '1' ?>" />
 
     <!-- CSS: Custom Styles -->
-    <link type="text/css" rel="stylesheet" media="all" href="/libs/css/index.css?v=<?= is_file(dirname(__DIR__) . '/www/libs/css/index.css') ? filemtime(dirname(__DIR__) . '/www/libs/css/index.css') : '1' ?>-headline" />
+    <link type="text/css" rel="stylesheet" media="all" href="/libs/css/index.css?v=<?= is_file(dirname(__DIR__) . '/www/libs/css/index.css') ? filemtime(dirname(__DIR__) . '/www/libs/css/index.css') : '1' ?>-dense" />
 
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="57x57" href="/images/favicon/apple-icon-57x57.png">
