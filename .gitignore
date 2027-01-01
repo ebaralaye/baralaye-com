@@ -6,3 +6,9 @@ database/
 # Install dependencies with npm ci; keep generated CSS tracked.
 node_modules/
 npm-debug.log*
+
+# Original working images for news and blog posts
+/www/images/post/**/source/
+
+# Full-resolution news and blog post images stay local
+/www/images/post/**/full/

@@ -48,6 +48,9 @@ function action_page($path){
     global $response;
     $file = preg_replace('/[^a-z]/', '', $path);
     $response['title'] = ucwords($file);
+    if ($file === 'process') {
+        $response['meta_desc'] = 'A look inside the studio process, from hand building and throwing to plaster and rubber mold making.';
+    }
     return file_get_contents("pages/{$file}.htm");
 }
 
@@ -270,6 +273,7 @@ function action_cv() {
   global $dbh;
   global $response;
   $response['title'] = 'CV';
+  $response['meta_desc'] = 'Curriculum vitae covering education, exhibitions, teaching, residencies, collections, and professional work.';
   $sql = 'SELECT * FROM cv WHERE status >= 1 ORDER BY period_year DESC, period_from DESC, id ASC';
   $cv_items = $dbh->query($sql)->fetchAll(PDO::FETCH_ASSOC);
   $tags = array(
@@ -423,6 +427,7 @@ function action_news($path){
         }
       }
       else { //if there is no slug following the news path. News index page logic.
+        $response['meta_desc'] = 'Studio and exhibition news, including announcements, updates, lectures, and events.';
         $sql = 'SELECT * FROM news WHERE status>0 ORDER BY published_date DESC LIMIT '.$list_num;
         $rows = $dbh -> query($sql);
         foreach ($rows as $row) {
@@ -444,6 +449,7 @@ function action_news($path){
 function action_social(){
   global $response;
   $response['title'] = 'Social';
+  $response['meta_desc'] = 'Photographs, videos, recorded lectures, and links to follow the studio on social media.';
   return render('social');
 }
 
@@ -460,6 +466,7 @@ function action_contact(){
   $form_errors = array();
   global $response;
   $response['title'] = 'Contact';
+  $response['meta_desc'] = 'Get in touch with the Detroit studio about works, commissions, and inquiries, or reach gallery representation.';
 
   if (! empty($_POST)) {
     $values = $_POST;

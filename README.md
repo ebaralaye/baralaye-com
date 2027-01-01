@@ -64,6 +64,44 @@ have not been committed, and SSH keys do not sync. To keep both checkouts aligne
    Neither Mac's local database updates the other's.
 4. Work and push on `dev`. Merge into `master` only when promoting to live.
 
+### Syncing between two Macs
+
+Unreviewed work is committed on the `wip` branch, which is pushed to the public
+GitHub repository so both Macs can share it. `wip` never deploys: the deploy
+workflow runs only for pushes to `dev` and `master`. When work on `wip` is
+approved, merge it into `dev` (which deploys to the development site). Promote
+`dev` to live by merging `dev` into `master` with `--no-ff`.
+
+The MacBook Pro holds the main copy of the local database.
+
+Use `_tools/sync-macs.sh` from the checkout:
+
+1. On the Mac you just worked on, run `_tools/sync-macs.sh push`. It refuses to
+   run unless the current branch is `wip`. It commits any changes with a
+   `WIP:` message, pushes `origin wip`, and saves the local database
+   `baralaye_com_local` to
+   `~/Downloads/baralaye-sync/baralaye_com_local-<timestamp>.sql.gz`. Before
+   committing, it refuses `settings.php`, `*.sql`, `*.sql.gz`, and changes
+   whose new lines contain a login secret or an IP address.
+2. Copy that dump to the other Mac, into
+   `~/Downloads/baralaye-sync/incoming/`. The assistant does this by copying
+   the file through its own computer; you can also use AirDrop or a shared
+   folder.
+3. On the other Mac, run `_tools/sync-macs.sh pull`, or
+   `_tools/sync-macs.sh pull /path/to/dump.sql.gz`. It pulls `wip`, backs up
+   the local database to `~/Downloads/baralaye-sync/pre-pull-<timestamp>.sql.gz`,
+   and replaces the local database with the newest dump in `incoming/` (or the
+   dump you name).
+
+Only the 3 most recent dumps and backups are kept in
+`~/Downloads/baralaye-sync`.
+
+Local MySQL portfolio changes must also be made in Airtable, so that Airtable
+and the local databases match. Blank Airtable fields get filled from the local
+database; overwriting an existing Airtable value is reviewed first.
+
+Never commit `settings.php` or database dumps.
+
 ### Git and GitHub credentials
 
 Set these up the same way on **both** Macs. The remote uses HTTPS
@@ -227,7 +265,7 @@ same old values.
       `/social`, `/contact`, `/news`.
 - [ ] Several detail pages load (for example `/art/220`) and show the right medium
       and sale status.
-- [ ] Retired pages return 404: `/progress`, `/vessels/ceramics`, `/paintings`.
+- [ ] Retired pages return 404: `/progress`, `/paintings`.
 - [ ] `/sitemap.xml` loads, uses `https`, and lists no retired pages.
 - [ ] `http://` and `www` requests reach `https://baralaye.com` in one 301
       hop, and trailing slashes 301 to the version without one.
@@ -334,6 +372,10 @@ and test renewal with `certbot renew --dry-run`.
 The current Mac setup uses MAMP's installed server components directly. The
 `start-local.command` and `stop-local.command` files control this custom setup;
 they do not use MAMP PRO's Start/Stop buttons.
+
+When you run `start-local.command`, it asks for two passwords. The first is the
+local MySQL password. The second is your Mac login password, which Apache needs
+to use port 80.
 
 | Setting | Value |
 | --- | --- |
@@ -595,6 +637,8 @@ Edit the site's styles in `www/libs/less/`; the bundled Bootstrap sources are in
 `www/libs/vendor/bootstrap/less/`. Both compile into `www/libs/css/index.css`
 through the build commands below.
 
+Swiper 14.6.0 is in `libs/vendor/swiper` for news albums and overlays.
+
 ## Build styles locally
 
 ```sh
@@ -792,3 +836,177 @@ VALUES (
 
 Do not add new columns for this. Nested paths such as `/design/seating`
 work because their first segment, `design`, is already in the list.
+
+## Post images (news and blog)
+
+This workflow prepares images for news and blog posts on baralaye.com. It is
+separate from the catalog image workflow for portfolio and exhibition images,
+which is documented in the Portfolio and Exhibitions READMEs in iCloud Drive
+(`Pictures/Studio/Portfolio/_readme/README.md`
+and `Pictures/Studio/Exhibitions/_readme/README.md`).
+
+Ebi is the editor: he chooses the images and puts them in the album's
+`source/` folder. Media Bot may help narrow the selection down if Ebi asks,
+but its main job is to write captions and resize the images for web publication.
+
+### Full albums: the selection, export, naming, sizing, and captions workflows
+
+These workflows are for full albums, such as a trip, where Ebi starts with a
+large set of photos and Media Bot helps choose and prepare a smaller set. They run in
+this order:
+
+1. **Source album.** Ebi saves the full set of images he wants to draw from in
+   his iCloud Pictures folder tree, for example
+   `~/Library/Mobile Documents/com~apple~CloudDocs/Pictures/Life/Travel/Nigeria_Lagos_2025/`.
+   This is where selection starts. Never change, rename, or delete anything in it.
+2. **Selection workflow.** Media Bot chooses a fixed number of images, usually 50,
+   that cover each day of the trip with the most breadth. It puts people
+   ahead of works of art and also includes notable places and notable works.
+   It sends Ebi a preview of the picks with draft captions, sorted by the date and time
+   taken, and nothing is exported until Ebi approves.
+3. **Export workflow.** Media Bot copies the approved picks, byte for byte, into the
+   `full/` subfolder of the matching album in this repo, for example
+   `www/images/post/travel/nigeria_lagos_2025/full/`. The album folder name
+   is the same as the iCloud source folder's, except that the source folder
+   uses capitals (`Nigeria_Lagos_2025`) and the exported folder is all lowercase
+   (`nigeria_lagos_2025`). The dev and live servers are case-sensitive, so
+   paths in posts and album data must use the lowercase name.
+4. **Naming workflow.** During the export, the copies in `full/` get the names
+   `<slug>_<year>_<n>.jpg`, numbered from 1 in the order they were taken (see
+   [Folder layout and naming](#folder-layout-and-naming)).
+5. **Sizing workflow.** Media Bot makes `large/`, `medium/`, and `small/` as siblings of
+   `full/`, resized from the `full/` images (see [Sizes](#sizes)).
+6. **Captions workflow.** Media Bot writes `<slug>_<year>_captions.json` as a sibling
+   of `full/` (see [Captions](#captions)).
+
+Ebi may edit or replace the images in `full/` (for example, exported from
+Adobe Bridge or Lightroom). When he does, Media Bot reruns the sizing and captions workflows
+from `full/` without modifying `full/`. In this flow, `full/` is used where
+`source/` is used in the sections below.
+
+```text
+www/images/post/travel/nigeria_lagos_2025/
+  full/
+  large/
+  medium/
+  small/
+  lagos_2025_captions.json
+```
+
+### Folder layout and naming
+
+Each post album goes in `www/images/post/<category>/<album>/`. Travel posts
+go under `travel/`, for example
+`www/images/post/travel/nigeria_benin-city_2026/`. Other posts go in an
+appropriate category subfolder.
+
+```text
+www/images/post/travel/nigeria_benin-city_2026/
+  source/
+  large/
+  medium/
+  small/
+  benin-city_2026_captions.json
+```
+
+- Never rename, re-encode, or otherwise alter the images in `source/`. They
+  keep their original filenames. The new names apply only to the resized copies
+  in the size folders.
+- Name the resized files `<slug>_<year>_<n>.jpg`, for example `benin-city_2026_1.jpg`,
+  `benin-city_2026_2.jpg`. Number from 1 in capture order, with no zero padding.
+- Use a lowercase `.jpg` extension. When a source is HEIC or PNG, write the
+  resized copies as sRGB JPEG and leave the source as it is.
+- Use the same filenames for the same image in every size folder.
+
+### Sizes
+
+`large/`, `medium/`, and `small/` are sibling folders of `source/`, made from copies
+of its images. Resize
+proportionally, preserving the aspect ratio, according to the image's **width**,
+not its longest side. This differs from the catalog images, which are sized by
+their longest side.
+
+- `large/`: up to 1200 px wide. The expanded image shown when the image is clicked.
+- `medium/`: up to 600 px wide. The image shown in the post; it can be scaled
+  down further for news listings.
+- `small/`: up to 300 px wide. Used for thumbnails, such as news listings.
+
+Never upscale: if an image is already narrower than the target, keep its
+original width. Auto-orient each image before measuring it, save in sRGB, and
+strip EXIF, including GPS data, from the published sizes.
+
+### Captions
+
+Save the captions in a sibling JSON file, `<slug>_<year>_captions.json`, for
+example `benin-city_2026_captions.json`. The file is an array with one entry
+per image, in numeric order. Each entry associates the caption with both names
+of the image:
+
+- `file`: the new filename, shared by the size folders.
+- `original_filename`: the image's filename in `source/`, which is never changed.
+- `caption`: the caption text.
+- `date`: the capture date and time in ISO 8601 format, with a UTC offset.
+- `location`: where the image was taken.
+
+```json
+[
+  {
+    "file": "benin-city_2026_1.jpg",
+    "original_filename": "IMG_8169.jpeg",
+    "caption": "With [name] and [name] at Benin Airport (BNI), the airport serving Benin City, shortly after arrival.",
+    "date": "2026-08-10T09:54:00+01:00",
+    "location": "Benin Airport (BNI), Benin City"
+  }
+]
+```
+
+Captions note the location and its significance, in a plain, specific tone.
+Base facts only on the photo's GPS data, visible signage, or identifiable
+landmarks. Don't guess: use `[name]` for people who are not identified and
+`[confirm location]` for uncertain locations, for Ebi to fill in.
+
+### Banners
+
+Every news post has one banner image, a wide strip shown with the post.
+
+- Folder: `www/images/post/banners/`.
+- Size: exactly 675 × 200 px, cropped (not stretched) from one of the post's own
+  images. Crop from the `large/` or `full/` copy so the banner is never upscaled.
+- Format: sRGB JPEG, EXIF and GPS stripped, like the other published sizes.
+- Naming: `banner_<post-slug>.jpg`, for example
+  `banner_a-year-in-review-2026.jpg`. If a post's slug changes, rename its banner
+  to match.
+- Choosing the banner: Media Bot chooses it as part of the editorial work on each post.
+  Use an image from that post that reads well as a wide strip (a horizontal composition
+  whose subject survives a tight crop, without faces or key details cut off) and that
+  reflects what the post is about. Don't reuse an image that is already the banner for another
+  post.
+- Before a banner is made or changed, show Ebi 2–3 labeled crop options on a preview
+  sheet, and he picks one.
+- The source images are never altered; the banner is always a new file.
+
+### The source folder
+
+`source/` is a working folder. Its images are not published, and Ebi may
+delete it after publishing to save space. The originals remain elsewhere,
+for example in an Apple Photos album, and `original_filename` in the
+captions JSON keeps the trail back to them. Keep the captions JSON when
+`source/` is removed, and don't commit or publish `source/`.
+
+### Steps
+
+1. Ebi puts the chosen images in
+   `www/images/post/<category>/<album>/source/`.
+2. Collect the original filenames, capture dates, and location data, reading
+   `source/` without changing it.
+3. Sort by capture date and assign each image a new name,
+   `<slug>_<year>_<n>.jpg`, from 1.
+4. Create `large/`, `medium/`, and `small/` from copies of the `source/` images, saved
+   under the new names. Leave every file in `source/` untouched.
+5. Write `<slug>_<year>_captions.json` and send Ebi the images and draft
+   captions for review.
+   For a news post, also make its banner (see [Banners](#banners)).
+6. Committing, pushing, and publishing to the development or live site need
+   Ebi's go-ahead. Then follow [Website deployment](#website-deployment) and
+   [QA and deployment checklists](#qa-and-deployment-checklists), publishing
+   only the size folders and the captions JSON.
