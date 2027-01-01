@@ -1093,3 +1093,37 @@
     }
   }
 }
+
+// News and archive lists: square thumbnails beside the post text.
+.page-body.news.list .post-list > li.post {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+}
+.page-body.news.list .post-list > li.post > a.post-list-thumb {
+  display: block;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  text-decoration: none;
+}
+.page-body.news.list .post-list > li.post > a.post-list-thumb img {
+  display: block;
+  width: 100px;
+  height: 100px;
+  max-width: 100px;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+}
+.page-body.news.list .post-list > li.post > .post-list-text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.page-body.news.list .post-list > li.post > .post-list-text > h3.title {
+  margin-top: 0;
+}
+.page-body.news.list .post-list > li.post.no-thumb > .post-list-text {
+  margin-left: 116px;
+}
