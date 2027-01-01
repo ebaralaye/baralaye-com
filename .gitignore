@@ -9,3 +9,6 @@ npm-debug.log*
 
 # Original working images for news and blog posts
 /www/images/post/**/source/
+
+# Full-resolution news and blog post images stay local
+/www/images/post/**/full/

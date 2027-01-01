@@ -849,15 +849,59 @@ Ebi is the editor: he chooses the images and puts them in the album's
 `source/` folder. Media Bot may help narrow the selection down if Ebi asks,
 but its main job is to write captions and resize the images for web publication.
 
+### Full albums: the selection, export, naming, sizing, and captions workflows
+
+These workflows are for full albums, such as a trip, where Ebi starts with a
+large set of photos and Media Bot helps choose and prepare a smaller set. They run in
+this order:
+
+1. **Source album.** Ebi saves the full set of images he wants to draw from in
+   his iCloud Pictures folder tree, for example
+   `~/Library/Mobile Documents/com~apple~CloudDocs/Pictures/Life/Travel/Nigeria_Lagos_2025/`.
+   This is where selection starts. Never change, rename, or delete anything in it.
+2. **Selection workflow.** Media Bot chooses a fixed number of images, usually 50,
+   that cover each day of the trip with the most breadth. It puts people
+   ahead of works of art and also includes notable places and notable works.
+   It sends Ebi a preview of the picks with draft captions, sorted by the date and time
+   taken, and nothing is exported until Ebi approves.
+3. **Export workflow.** Media Bot copies the approved picks, byte for byte, into the
+   `full/` subfolder of the matching album in this repo, for example
+   `www/images/post/travel/nigeria_lagos_2025/full/`. The album folder name
+   is the same as the iCloud source folder's, except that the source folder
+   uses capitals (`Nigeria_Lagos_2025`) and the exported folder is all lowercase
+   (`nigeria_lagos_2025`). The dev and live servers are case-sensitive, so
+   paths in posts and album data must use the lowercase name.
+4. **Naming workflow.** During the export, the copies in `full/` get the names
+   `<slug>_<year>_<n>.jpg`, numbered from 1 in the order they were taken (see
+   [Folder layout and naming](#folder-layout-and-naming)).
+5. **Sizing workflow.** Media Bot makes `large/`, `medium/`, and `small/` as siblings of
+   `full/`, resized from the `full/` images (see [Sizes](#sizes)).
+6. **Captions workflow.** Media Bot writes `<slug>_<year>_captions.json` as a sibling
+   of `full/` (see [Captions](#captions)).
+
+Ebi may edit or replace the images in `full/` (for example, exported from
+Adobe Bridge or Lightroom). When he does, Media Bot reruns the sizing and captions workflows
+from `full/` without modifying `full/`. In this flow, `full/` is used where
+`source/` is used in the sections below.
+
+```text
+www/images/post/travel/nigeria_lagos_2025/
+  full/
+  large/
+  medium/
+  small/
+  lagos_2025_captions.json
+```
+
 ### Folder layout and naming
 
 Each post album goes in `www/images/post/<category>/<album>/`. Travel posts
 go under `travel/`, for example
-`www/images/post/travel/Nigeria_Benin-City_2026/`. Other posts go in an
+`www/images/post/travel/nigeria_benin-city_2026/`. Other posts go in an
 appropriate category subfolder.
 
 ```text
-www/images/post/travel/Nigeria_Benin-City_2026/
+www/images/post/travel/nigeria_benin-city_2026/
   source/
   large/
   medium/
@@ -921,6 +965,26 @@ Base facts only on the photo's GPS data, visible signage, or identifiable
 landmarks. Don't guess: use `[name]` for people who are not identified and
 `[confirm location]` for uncertain locations, for Ebi to fill in.
 
+### Banners
+
+Every news post has one banner image, a wide strip shown with the post.
+
+- Folder: `www/images/post/banners/`.
+- Size: exactly 675 × 200 px, cropped (not stretched) from one of the post's own
+  images. Crop from the `large/` or `full/` copy so the banner is never upscaled.
+- Format: sRGB JPEG, EXIF and GPS stripped, like the other published sizes.
+- Naming: `banner_<post-slug>.jpg`, for example
+  `banner_a-year-in-review-2026.jpg`. If a post's slug changes, rename its banner
+  to match.
+- Choosing the banner: Media Bot chooses it as part of the editorial work on each post.
+  Use an image from that post that reads well as a wide strip (a horizontal composition
+  whose subject survives a tight crop, without faces or key details cut off) and that
+  reflects what the post is about. Don't reuse an image that is already the banner for another
+  post.
+- Before a banner is made or changed, show Ebi 2–3 labeled crop options on a preview
+  sheet, and he picks one.
+- The source images are never altered; the banner is always a new file.
+
 ### The source folder
 
 `source/` is a working folder. Its images are not published, and Ebi may
@@ -941,6 +1005,7 @@ captions JSON keeps the trail back to them. Keep the captions JSON when
    under the new names. Leave every file in `source/` untouched.
 5. Write `<slug>_<year>_captions.json` and send Ebi the images and draft
    captions for review.
+   For a news post, also make its banner (see [Banners](#banners)).
 6. Committing, pushing, and publishing to the development or live site need
    Ebi's go-ahead. Then follow [Website deployment](#website-deployment) and
    [QA and deployment checklists](#qa-and-deployment-checklists), publishing

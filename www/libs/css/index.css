@@ -7632,9 +7632,9 @@ ul.social-btns .btn-s.purchase {
 .page-body.news .post.detail .body .post-split {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
-  gap: 28px;
+  gap: 16px;
   align-items: start;
-  margin: 28px 0;
+  margin: 16px 0;
 }
 .page-body.news .post.detail .body .post-split.post-split--right {
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -7643,34 +7643,81 @@ ul.social-btns .btn-s.purchase {
   order: 2;
 }
 .page-body.news .post.detail .body .post-split .album-cover {
-  margin: 4px 0 0;
-  position: sticky;
-  top: 20px;
+  margin: 0;
+  padding: 0;
+  position: static;
   max-width: 100%;
 }
-.page-body.news .post.detail .body .post-split .post-split-text > p:first-child {
+.page-body.news .post.detail .body .post-split .album-cover img {
+  margin: 0;
+}
+.page-body.news .post.detail .body .post-split .album-cover figcaption {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+.page-body.news .post.detail .body .post-split .post-split-text {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.page-body.news .post.detail .body .post-split .post-split-text h3 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 16px 0 6px;
+  padding: 0;
+}
+.page-body.news .post.detail .body .post-split .post-split-text p {
   margin-top: 0;
+  margin-bottom: 8px;
+}
+.page-body.news .post.detail .body .post-split .post-split-text > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+.page-body.news .post.detail .body .post-split .post-split-text > :last-child {
+  margin-bottom: 0;
+}
+@media (min-width: 700px) {
+  .page-body.news .post.detail .body .post-split {
+    display: flow-root;
+  }
+  .page-body.news .post.detail .body .post-split .album-cover {
+    float: left;
+    width: 300px;
+    margin: 0 16px 8px 0;
+  }
+  .page-body.news .post.detail .body .post-split.post-split--right .album-cover {
+    float: right;
+    margin: 0 0 8px 16px;
+  }
 }
 @media (min-width: 700px) and (max-width: 1199px) {
-  .page-body.news .post.detail .body .post-split {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  .page-body.news .post.detail .body .post-split .album-cover {
+    width: calc((100% - 14px) * 0.42);
+    margin: 0 14px 8px 0;
   }
-  .page-body.news .post.detail .body .post-split.post-split--right {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  .page-body.news .post.detail .body .post-split.post-split--right .album-cover {
+    margin: 0 0 8px 14px;
   }
 }
 @media (max-width: 699px) {
+  .page-body.news .post.detail .body .post-split {
+    display: grid;
+  }
   .page-body.news .post.detail .body .post-split,
   .page-body.news .post.detail .body .post-split.post-split--right {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 10px;
   }
   .page-body.news .post.detail .body .post-split.post-split--right .album-cover {
     order: 0;
   }
   .page-body.news .post.detail .body .post-split .album-cover {
     position: static;
-    margin: 0 auto 8px;
+    float: none;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 .page-body.news .post.detail .body figure.album-cover {
